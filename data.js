@@ -5184,7 +5184,8 @@ window.REPORT_DATA = {
                   "lowExcludedMin": 127000,
                   "dongs": "1810(5), 1807(3)"
                 }
-              ]
+              ],
+              "dealGroups": null
             },
             {
               "id": "34",
@@ -5772,7 +5773,8 @@ window.REPORT_DATA = {
                   "lowExcludedMin": 134000,
                   "dongs": "1816(6), 1812(9) — 하단 13억1,000 유지"
                 }
-              ]
+              ],
+              "dealGroups": null
             }
           ],
           "signals": [
