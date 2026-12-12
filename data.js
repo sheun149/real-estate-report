@@ -6843,7 +6843,7 @@ window.REPORT_DATA = {
                   "unique": 2,
                   "min": 124900,
                   "max": 125000,
-                  "median": 124900,
+                  "median": 124950,
                   "lowExcludedMin": 124900,
                   "dongs": "1804(12억4,900 신규), 1813(12억5,000)"
                 },
@@ -7388,7 +7388,7 @@ window.REPORT_DATA = {
                   "unique": 14,
                   "min": 125000,
                   "max": 137000,
-                  "median": 135000,
+                  "median": 131500,
                   "lowExcludedMin": 129000,
                   "dongs": "1808·1801·1817·1807·1810·1803 — 1801 저/20·중/20이 13억~13억5,000 범위로"
                 },
