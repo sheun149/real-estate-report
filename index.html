@@ -355,6 +355,100 @@ table.tt td.dongs{white-space:normal;color:var(--muted);min-width:170px;line-hei
 table.tt td.tname{font-weight:700;color:var(--ink)}
 table.tt tr:hover td{background:#fbfcfa}
 
+/* ── 월별 거래량 · 전월세 시장 흐름 (2026-12-23 통합) ─────────── */
+#volSec .vol-card,#rentSec .rent-card{padding:16px 16px 14px}
+#volSec .vc-top,#rentSec .vc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+#volSec .vc-top .unit,#rentSec .vc-top .unit{font-size:11px;color:var(--faint);white-space:nowrap;margin-left:auto}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.stats3 .cell{background:var(--surface);padding:10px 12px;min-width:0}
+.stats3 .k{font-size:11px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.stats3 .v{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:2px;white-space:nowrap}
+.stats3 .v small{font-size:12px;font-weight:600;margin-left:2px}
+.stats3 .s{font-size:11px;color:var(--faint);margin-top:2px;line-height:1.45}
+.stats3 .s .down-tx,.stats3 .s .up-tx{font-size:10px}
+.stats3 .cell.key .v{color:var(--accent-deep)}
+@media (max-width:600px){
+  #volSec .vol-card,#rentSec .rent-card{padding:13px 13px 12px}
+  .stats3 .cell{padding:7px 9px 8px}
+  .stats3 .k{font-size:10.5px}
+  .stats3 .v{font-size:19px}
+  .stats3 .v small{font-size:11.5px}
+  .stats3 .s{font-size:10px}
+}
+.tag-now{font-size:9.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:4px;padding:1px 4px;line-height:1.35}
+.badge-live{font-size:10.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.up-tx{color:var(--hot);font-weight:700}
+.down-tx{color:#2c5fa8;font-weight:700}
+#volSec .chart,#rentSec .chart{width:100%}
+#volSec .chart svg,#rentSec .chart svg{display:block;width:100%;height:auto;overflow:visible}
+#volSec .chart svg text,#rentSec .chart svg text{font-family:var(--font)}
+.chart-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:8px}
+.chart-note b{color:var(--ink-2);font-weight:650}
+#volSec .recent{margin-top:10px;border-top:1px solid var(--line-2);padding-top:8px;max-width:860px}
+#rentSec .rn-recent{max-width:860px}
+.rc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+.rc-head .t{font-size:12px;font-weight:700;color:var(--ink-2)}
+.rc-head .h{font-size:10.5px;color:var(--faint)}
+.rc-row{display:flex;align-items:center;gap:7px;min-height:26px;font-size:12.5px;min-width:0}
+.rc-date{flex:0 0 40px;color:var(--muted);font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.rc-tag{flex:0 0 auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;background:#eef2ef;color:var(--ink-2);line-height:1.35}
+.rc-price{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc-floor{margin-left:auto;color:var(--faint);font-size:11px;white-space:nowrap}
+
+#rentSec .rent-card .stats3{margin-bottom:0}
+.rs-block{margin-top:12px;padding-top:11px;border-top:1px solid var(--line-2)}
+.rs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-width:0;flex-wrap:wrap}
+.rs-head h3{font-size:14.5px;font-weight:700;white-space:nowrap}
+.rs-head .unit{font-size:11px;color:var(--faint);white-space:nowrap}
+#rentSec .legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11px;color:var(--muted)}
+#rentSec .legend i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin-right:4px;vertical-align:-1px;border:0}
+#rentSec .legend i.a{background:var(--accent)}
+#rentSec .legend i.m{background:#c69a55}
+.rs-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.seg{display:inline-flex;background:#e8eee8;border-radius:999px;padding:3px;gap:2px}
+.seg-btn{appearance:none;border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:650;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg-btn[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 10px -6px rgba(16,27,23,.6)}
+.seg-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg.sm{padding:3px}
+.seg.sm .seg-btn{padding:4px 10px;font-size:11.5px}
+.pc-foot{margin-top:4px}
+.pc-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;flex-wrap:wrap}
+.pc-main{font-size:12px;font-weight:650;color:var(--ink-2);min-width:0}
+.pc-main b{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pc-main .up-tx,.pc-main .down-tx{font-size:11px}
+.pc-sub{font-size:11px;color:var(--faint);white-space:nowrap}
+.cond-line{margin-top:4px;font-size:11px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.cond-line b{color:var(--ink-2);font-weight:700}
+.rate-strip{margin-top:8px;background:var(--accent-soft);border-radius:11px;padding:6px 10px 7px}
+.rate-strip .rs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+.rate-strip .rs-t{font-size:10.5px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em;white-space:nowrap}
+.rate-strip .rs-pill{font-size:10px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.rate-strip .rs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.rate-strip .rs-cell{display:flex;align-items:baseline;gap:4px;min-width:0;white-space:nowrap}
+.rate-strip .rs-cell .m{font-size:10px;color:var(--muted);font-weight:600}
+.rate-strip .rs-cell .val{font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
+.rate-strip .rs-cell.now .val{color:var(--accent-deep)}
+.vol-foot{margin-top:6px;font-size:11px;color:var(--muted);line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.vol-foot b{color:var(--ink);font-weight:700}
+.vol-foot .sep{color:var(--faint)}
+.rn-recent{margin-top:10px;border-top:1px solid var(--line-2);padding-top:8px}
+.rn-row{min-height:26px;gap:6px}
+.rn-kind{flex:0 0 auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;line-height:1.35}
+.rn-kind.jeonse{background:var(--accent-soft);color:var(--accent-deep)}
+.rn-kind.wolse{background:var(--sand-soft);color:var(--sand)}
+.rn-row .rc-price{margin-left:0}
+.rn-flag{flex:0 0 auto;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:4px;line-height:1.35;margin-left:auto}
+.rn-flag.new{background:#eef2ef;color:var(--ink-2)}
+.rn-flag.renew{background:var(--sand-soft);color:var(--sand)}
+.rn-row .rc-floor{margin-left:0;flex:0 0 34px;text-align:right}
+.insight{margin-top:10px;padding:10px 12px;border-radius:12px;background:#eef8f3;border:1px solid #d3e8dd}
+.insight .in-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.insight .in-t{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:750;color:var(--accent-deep);letter-spacing:.01em}
+.insight .in-t i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.insight p{font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.rent-note{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line-2);font-size:11px;color:var(--muted);line-height:1.6}
+.rent-note b{color:var(--ink-2);font-weight:650}
+
 @media print{
   .topbar{position:static;backdrop-filter:none}
   .tabs,.table-toolbar,.src-link{display:none}
@@ -409,7 +503,7 @@ table.tt tr:hover td{background:#fbfcfa}
 <footer>
   <div class="wrap foot-grid">
     <div>
-      <strong style="color:var(--ink-2)">출처</strong> · 네이버페이 부동산 등록 정보(매매·전세), 국토교통부 실거래가(계약일 기준), 한국부동산원·KB부동산 시세<br>
+      <strong style="color:var(--ink-2)">출처</strong> · 네이버페이 부동산 등록 정보(매매·전세), 국토교통부 실거래가(매매·전월세, 계약일 기준), 한국부동산원·KB부동산 시세<br>
       수치는 확인된 값만 적었고, 확인되지 않은 값은 비워 두었습니다.
     </div>
     <div>
@@ -479,12 +573,15 @@ table.tt tr:hover td{background:#fbfcfa}
     tab: 'overview',
     wi: WEEKS.length - 1,
     type: {},
-    list: {}
+    list: {},
+    vf: {},
+    priceMode: 'jeonse'
   };
   CX_IDS.forEach(function(cid){
     var meta = CX[cid];
     S.type[cid] = (meta.typeOrder && meta.typeOrder[0]) || null;
     S.list[cid] = { q:'', pyeong:'all', floor:'all', sort:'rank' };
+    S.vf[cid] = 'all';
   });
   // type default: first type of latest week
   CX_IDS.forEach(function(cid){
@@ -723,6 +820,8 @@ table.tt tr:hover td{background:#fbfcfa}
         '</div>' +
       '</section>' +
 
+      vrSections(cid) +
+
       extraSections(c) +
 
       '<section class="sec">' +
@@ -770,6 +869,7 @@ table.tt tr:hover td{background:#fbfcfa}
 
     bindList(cid, c);
     drawChart(cid);
+    if(vrHas(cid)){ bindVr(cid); renderVr(cid); }
   }
 
   function extraSections(c){
@@ -1129,6 +1229,482 @@ table.tt tr:hover td{background:#fbfcfa}
     return Math.max(500, m * pow);
   }
 
+  /* ══════════ 월별 거래량 · 전월세 시장 흐름 ══════════ */
+  function vrHas(cid){
+    return !!(DATA.volume && DATA.volume.complexes && DATA.volume.complexes[cid] &&
+              DATA.rent && DATA.rent.complexes && DATA.rent.complexes[cid]);
+  }
+  function vrTypeIds(cid){ return Object.keys(DATA.volume.complexes[cid].types); }
+  function lastIdx(arr){
+    for(var i = arr.length - 1; i >= 0; i--){ if(arr[i] != null) return i; }
+    return -1;
+  }
+  function r1(v){ return Math.round(v * 10) / 10; }
+  function deltaSpan(d, unit){
+    if(d == null) return '—';
+    if(d === 0) return '<span style="color:var(--muted)">변동 없음</span>';
+    return '<span class="' + (d > 0 ? 'up-tx' : 'down-tx') + '">' + (d > 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(d % 1 ? 1 : 0) + unit + '</span>';
+  }
+  function computeStreak(rate){
+    var k = 0;
+    for(var i = rate.length - 1; i >= 1; i--){
+      if(rate[i] == null || rate[i - 1] == null) break;
+      if(rate[i] > rate[i - 1]) k++; else break;
+    }
+    return k;
+  }
+  function saleMedianOf(cid, filter){
+    var w = WEEKS[WEEKS.length - 1], c = weekComplex(w, cid); if(!c) return null;
+    if(filter === 'all'){
+      var s = 0, n = 0; c.types.forEach(function(t){ s += t.median; n++; });
+      return n ? s / n : null;
+    }
+    var t = typeOf(w, cid, filter);
+    return t ? t.median : null;
+  }
+  function volData(cid, filter){
+    var V = DATA.volume.complexes[cid];
+    var ids = filter === 'all' ? Object.keys(V.types) : [filter];
+    var counts = [], yoy = 0, recent = [];
+    for(var i = 0; i < 12; i++) counts.push(0);
+    ids.forEach(function(tid){
+      var t = V.types[tid]; if(!t) return;
+      for(var i = 0; i < 12; i++) counts[i] += (t.counts[i] || 0);
+      yoy += (t.yoy || 0);
+      (t.recent || []).forEach(function(r){ recent.push({ date: r[0], floor: r[1], price: r[2], tid: tid }); });
+    });
+    recent.sort(function(a, b){
+      if(a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return b.price - a.price;
+    });
+    return { counts: counts, yoy: yoy, recent: recent };
+  }
+  function rentData(cid, filter){
+    var R = DATA.rent.complexes[cid];
+    var ids = filter === 'all' ? Object.keys(R.types) : [filter];
+    var jc = [], javg = [], jren = [], mc = [], wdep = [], wrent = [], wconv = [], wren = [];
+    for(var i = 0; i < 12; i++){
+      var jn = 0, js = 0, jr = 0, mn = 0, md = 0, mr = 0, mv = 0, mrn = 0;
+      ids.forEach(function(tid){
+        var t = R.types[tid]; if(!t) return;
+        var j = t.jeonse, w = t.wolse;
+        jn += j.n[i] || 0;
+        if(j.n[i] && j.avg[i] != null) js += j.avg[i] * j.n[i];
+        jr += j.renew[i] || 0;
+        mn += w.n[i] || 0;
+        if(w.n[i] && w.dep[i] != null) md += w.dep[i] * w.n[i];
+        if(w.n[i] && w.rent[i] != null) mr += w.rent[i] * w.n[i];
+        if(w.n[i] && w.conv[i] != null) mv += w.conv[i] * w.n[i];
+        mrn += w.renew[i] || 0;
+      });
+      jc.push(jn); javg.push(jn ? Math.round(js / jn) : null); jren.push(jr);
+      mc.push(mn); wdep.push(mn ? Math.round(md / mn) : null);
+      wrent.push(mn ? Math.round(mr / mn) : null); wconv.push(mn ? Math.round(mv / mn) : null); wren.push(mrn);
+    }
+    var deals = [];
+    ids.forEach(function(tid){
+      (R.types[tid].deals || []).forEach(function(d){
+        deals.push({ d: d.d, k: d.k, p: d.p, dep: d.dep, rent: d.rent, r: d.r, f: d.f, tid: tid });
+      });
+    });
+    deals.sort(function(a, b){
+      if(a.d !== b.d) return a.d < b.d ? 1 : -1;
+      var av = a.k === 'j' ? (a.p || 0) : (a.dep || 0) + (a.rent || 0) * 1000;
+      var bv = b.k === 'j' ? (b.p || 0) : (b.dep || 0) + (b.rent || 0) * 1000;
+      return bv - av;
+    });
+    var sale = saleMedianOf(cid, filter);
+    var rate = javg.map(function(v){ return (v != null && sale) ? r1(v / sale * 100) : null; });
+    return { ids: ids, jc: jc, javg: javg, jren: jren, mc: mc, wdep: wdep, wrent: wrent, wconv: wconv, wren: wren, deals: deals, sale: sale, rate: rate };
+  }
+
+  function drawVolBars(counts){
+    var el = document.getElementById('vChart'); if(!el) return;
+    var W = Math.round(el.clientWidth) || 334;
+    var small = W < 560;
+    var H = small ? 172 : 240;
+    var ml = small ? 22 : 34, mr = 4, mt = small ? 17 : 22, mb = small ? 19 : 26;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var maxV = Math.max.apply(null, counts);
+    var yMax = Math.max(4, Math.ceil(maxV / 2) * 2);
+    var slot = pw / 12, barW = Math.min(small ? 18 : 44, slot - (small ? 10 : 14));
+    var fs = small ? 1 : 1.25;
+    var labels = DATA.volume.months || ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2026년 월별 매매 실거래 건수 막대 차트">';
+    [0, yMax / 2, yMax].forEach(function(t){
+      var y = mt + ph - (t / yMax) * ph;
+      svg += '<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + (t === 0 ? '#d7e0d9' : '#eef2ec') + '" stroke-width="1"/>';
+      svg += '<text x="' + (ml - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="' + (9 * fs) + '" fill="#93a09a">' + t + '</text>';
+    });
+    counts.forEach(function(v, i){
+      var cx = ml + slot * (i + 0.5);
+      var h = v / yMax * ph;
+      var x = cx - barW / 2, y = mt + ph - h;
+      if(v > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1.5).toFixed(1) + '" rx="' + (small ? 3.5 : 5) + '" fill="#0f7f64"/>';
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" font-size="' + (10 * fs) + '" font-weight="700" fill="' + (v > 0 ? '#101b17' : '#93a09a') + '">' + v + '</text>';
+      var isNow = i === 11;
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="' + (9.5 * fs) + '" font-weight="' + (isNow ? 700 : 500) + '" fill="' + (isNow ? '#0a6049' : '#6b7a73') + '">' + labels[i] + '</text>';
+    });
+    svg += '</svg>';
+    el.innerHTML = svg;
+  }
+
+  function niceAxisRent(mn, mx, kind, lastVal){
+    var cands = kind === 'pct' ? [0.5, 1, 2, 5, 10] : [500, 1000, 2000, 2500, 5000, 10000];
+    var span = (mx - mn) || (kind === 'pct' ? 1 : 2000);
+    var step = cands[cands.length - 1];
+    for(var i = 0; i < cands.length; i++){
+      if(span * 1.3 / cands[i] <= 2.4){ step = cands[i]; break; }
+    }
+    var lo = Math.floor(mn / step) * step;
+    var hi = Math.ceil(mx / step) * step;
+    if(hi === lo) hi = lo + step;
+    var guard = 0;
+    while(guard++ < 3 && (hi - lastVal) < 0.15 * (hi - lo)) hi += step;
+    var ticks = [];
+    for(var v = lo; v <= hi + 0.0001; v += step) ticks.push(Math.round(v * 100) / 100);
+    return { lo: lo, hi: hi, ticks: ticks, step: step };
+  }
+
+  function drawRentLine(arr, kind, color, aria){
+    var el = document.getElementById('rPriceChart'); if(!el) return;
+    var W = Math.round(el.clientWidth) || 336;
+    var small = W < 560;
+    var H = small ? 122 : 220;
+    var ml = small ? 38 : 52, mr = 10, mt = small ? 16 : 20, mb = small ? 18 : 24;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var nums = arr.filter(function(v){ return v != null; });
+    if(!nums.length){ el.innerHTML = '<div class="empty">표시할 데이터가 없습니다.</div>'; return; }
+    var mn = Math.min.apply(null, nums), mx = Math.max.apply(null, nums);
+    var ax = niceAxisRent(mn, mx, kind, nums[nums.length - 1]);
+    var fs = small ? 1 : 1.22;
+    function X(i){ return ml + (pw / 11) * i; }
+    function Y(v){ return mt + ph - ((v - ax.lo) / (ax.hi - ax.lo)) * ph; }
+    function fmtAxis(v){ return kind === 'pct' ? (Math.round(v) + '%') : eokShort(v); }
+    function fmtVal(v){ return kind === 'pct' ? (v.toFixed(1) + '%') : won(v); }
+    var gid = 'rlg-' + kind + '-' + (color === '#b07a2a' ? 'w' : (kind === 'pct' ? 'r' : 'j'));
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">';
+    svg += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + color + '" stop-opacity=".16"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>';
+    ax.ticks.forEach(function(t){
+      var y = Y(t);
+      var isBase = Math.abs(t - ax.lo) < 1e-9;
+      svg += '<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + (isBase ? '#d7e0d9' : '#eef2ec') + '" stroke-width="1"/>';
+      svg += '<text x="' + (ml - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="' + (9 * fs) + '" fill="#93a09a">' + fmtAxis(t) + '</text>';
+    });
+    var segs = [], cur = [];
+    arr.forEach(function(v, i){ if(v == null){ if(cur.length) segs.push(cur); cur = []; } else cur.push(i); });
+    if(cur.length) segs.push(cur);
+    segs.forEach(function(sg){
+      var pts = sg.map(function(i){ return X(i).toFixed(1) + ',' + Y(arr[i]).toFixed(1); });
+      if(sg.length > 1){
+        var area = 'M' + X(sg[0]).toFixed(1) + ',' + (mt + ph).toFixed(1) + ' L' + pts.join(' L') + ' L' + X(sg[sg.length - 1]).toFixed(1) + ',' + (mt + ph).toFixed(1) + ' Z';
+        svg += '<path d="' + area + '" fill="url(#' + gid + ')"/>';
+        svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
+      sg.forEach(function(idx){
+        var cx = X(idx), cy = Y(arr[idx]);
+        if(idx === 11){
+          svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6.5" fill="' + color + '" fill-opacity=".16"/>';
+          svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="3.4" fill="' + color + '"/>';
+        } else {
+          svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="2.5" fill="#fff" stroke="' + color + '" stroke-width="1.8"/>';
+        }
+      });
+    });
+    for(var m = 0; m < 12; m++){
+      var isNow = (m === 11 && arr[11] != null);
+      svg += '<text x="' + X(m).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="' + (9.5 * fs) + '" font-weight="' + (isNow ? 700 : 500) + '" fill="' + (isNow ? '#0a6049' : '#6b7a73') + '">' + (m + 1) + '월</text>';
+    }
+    var first = -1, last = -1;
+    for(var a = 0; a < 12; a++){ if(arr[a] != null){ if(first < 0) first = a; last = a; } }
+    if(first >= 0){
+      var fy = Y(arr[first]);
+      var fy2 = (fy + 15 <= mt + ph - 2) ? (fy + 15) : (fy - 8);
+      svg += '<text x="' + (X(first) + 2).toFixed(1) + '" y="' + fy2.toFixed(1) + '" text-anchor="start" font-size="' + (9.5 * fs) + '" font-weight="600" fill="#93a09a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">' + fmtVal(arr[first]) + '</text>';
+      svg += '<text x="' + (X(last) - 2).toFixed(1) + '" y="' + (Y(arr[last]) - 11).toFixed(1) + '" text-anchor="end" font-size="' + (11.5 * fs) + '" font-weight="800" fill="' + color + '" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">' + fmtVal(arr[last]) + '</text>';
+    }
+    svg += '</svg>';
+    el.innerHTML = svg;
+  }
+
+  function drawRentStack(s){
+    var el = document.getElementById('rVolChart'); if(!el) return;
+    var W = Math.round(el.clientWidth) || 336;
+    var small = W < 560;
+    var H = small ? 118 : 210;
+    var ml = small ? 20 : 30, mr = 4, mt = small ? 15 : 20, mb = small ? 18 : 24;
+    var pw = W - ml - mr, ph = H - mt - mb;
+    var totals = s.jc.map(function(v, i){ return v + s.mc[i]; });
+    var maxV = Math.max.apply(null, totals);
+    var yMax = Math.max(4, Math.ceil(maxV / 2) * 2);
+    var slot = pw / 12, barW = Math.min(small ? 16 : 38, slot - (small ? 10 : 14));
+    var baseY = mt + ph;
+    var fs = small ? 1 : 1.25;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="2026년 월별 전세·월세 거래량 누적 막대 차트">';
+    [0, yMax / 2, yMax].forEach(function(t){
+      var y = baseY - (t / yMax) * ph;
+      svg += '<line x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + (t === 0 ? '#d7e0d9' : '#eef2ec') + '" stroke-width="1"/>';
+      svg += '<text x="' + (ml - 5) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="' + (9 * fs) + '" fill="#93a09a">' + t + '</text>';
+    });
+    for(var i = 0; i < 12; i++){
+      var cx = ml + slot * (i + 0.5), x = cx - barW / 2;
+      var hj = s.jc[i] / yMax * ph, hm = s.mc[i] / yMax * ph;
+      var h = hj + hm, top = baseY - h;
+      if(totals[i] > 0){
+        var cid2 = 'rcb-' + i;
+        svg += '<clipPath id="' + cid2 + '"><rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, 1.5).toFixed(1) + '" rx="' + (small ? 3.5 : 5) + '"/></clipPath>';
+        svg += '<g clip-path="url(#' + cid2 + ')">';
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + (baseY - hj).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(hj, 1.5).toFixed(1) + '" fill="#0f7f64"/>';
+        if(hm > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (hm + 0.5).toFixed(1) + '" fill="#c69a55"/>';
+        svg += '</g>';
+      }
+      var isNow = i === 11;
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (top - 4).toFixed(1) + '" text-anchor="middle" font-size="' + (10 * fs) + '" font-weight="700" fill="' + (isNow ? '#101b17' : '#6b7a73') + '">' + totals[i] + '</text>';
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="' + (9.5 * fs) + '" font-weight="' + (isNow ? 700 : 500) + '" fill="' + (isNow ? '#0a6049' : '#6b7a73') + '">' + (i + 1) + '월</text>';
+    }
+    svg += '</svg>';
+    el.innerHTML = svg;
+  }
+
+  function vrSections(cid){
+    if(!vrHas(cid)) return '';
+    return '' +
+    '<section class="sec" id="volSec" aria-label="월별 거래량">' +
+      '<div class="sec-head"><h2>월별 거래량</h2><span class="badge-live">실거래</span><span class="hint">국토교통부 실거래가 · 계약일 기준 · 2026년 1~12월 · 12.23 조회</span></div>' +
+      '<div class="panel vol-card">' +
+        '<div class="vc-top">' +
+          '<div class="chip-row" id="vChips" role="group" aria-label="평형 필터 (거래량)"></div>' +
+          '<span class="unit">단위: 건 · 12월은 12.23 기준 진행 중</span>' +
+        '</div>' +
+        '<div class="stats3" id="vStats"></div>' +
+        '<div class="chart" id="vChart"></div>' +
+        '<p class="chart-note" id="vNote"></p>' +
+        '<div class="recent" id="vRecent"></div>' +
+      '</div>' +
+    '</section>' +
+    '<section class="sec" id="rentSec" aria-label="전월세 시장 흐름">' +
+      '<div class="sec-head"><h2>전월세 시장 흐름</h2><span class="badge-live">실거래</span><span class="hint who" id="rentHint"></span></div>' +
+      '<div class="panel rent-card">' +
+        '<div class="vc-top">' +
+          '<div class="chip-row" id="rChips" role="group" aria-label="평형 필터 (전월세)"></div>' +
+          '<span class="unit">단위: 만원 · 2026년 1~12월</span>' +
+        '</div>' +
+        '<div class="stats3" id="rKpi"></div>' +
+        '<div class="rs-block">' +
+          '<div class="rs-head"><h3>가격 변화 추이</h3><span class="unit" id="pcUnit"></span></div>' +
+          '<div class="rs-ctrl">' +
+            '<div class="seg sm" id="rPriceSeg" role="group" aria-label="가격 지표 선택">' +
+              '<button class="seg-btn" type="button" data-k="jeonse" aria-pressed="true">전세</button>' +
+              '<button class="seg-btn" type="button" data-k="wolse" aria-pressed="false">월세 환산</button>' +
+              '<button class="seg-btn" type="button" data-k="rate" aria-pressed="false">전세가율</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="chart" id="rPriceChart"></div>' +
+          '<div class="pc-foot" id="rPriceFoot"></div>' +
+          '<div class="rate-strip" id="rRateStrip"></div>' +
+        '</div>' +
+        '<div class="rs-block">' +
+          '<div class="rs-head"><h3>월별 전월세 거래량</h3><span class="legend"><span><i class="a"></i>전세</span><span><i class="m"></i>월세</span></span></div>' +
+          '<div class="chart" id="rVolChart"></div>' +
+          '<div class="vol-foot" id="rVolFoot"></div>' +
+        '</div>' +
+        '<div class="recent rn-recent" id="rRecent"></div>' +
+        '<div class="insight" id="rInsight"></div>' +
+        '<p class="rent-note"><b>읽는 법</b> · 전세·월세 모두 국토교통부 실거래가(계약일 기준)로, 신규와 갱신을 함께 셉니다. ' +
+          '전세가율 = 그 달 전세 평균 실거래 ÷ 최신 주차 매매 중위 호가 × 100(평형별 단순평균)이라 한국부동산원 시세 기준 전세가율과는 다릅니다. ' +
+          '월세 환산보증금 = 보증금 + 월세×12 ÷ 전환율 ' + (DATA.rent.convRatePct || 5.2) + '%(가정). ' +
+          '그 달 월세 실거래가 없으면 선이 끊기거나 —로 표시됩니다. 12월은 12.23까지 신고분으로 진행 중이고, 거래량·전월세는 주차 선택과 별개로 12.23 조회 값입니다.' +
+          (cid === 'misa' ? ' 미사는 같은 전용면적 타입(98A·98AN 등)의 실거래 목록이 같아 한 번만 집계했습니다.' : '') +
+        '</p>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function bindVr(cid){
+    var volSec = document.getElementById('volSec'), rentSec = document.getElementById('rentSec');
+    if(!volSec || !rentSec) return;
+    function chipClick(e){
+      var b = e.target.closest ? e.target.closest('[data-vf]') : null;
+      if(!b) return;
+      S.vf[cid] = b.getAttribute('data-vf');
+      renderVr(cid);
+    }
+    volSec.addEventListener('click', chipClick);
+    rentSec.addEventListener('click', function(e){
+      var seg = e.target.closest ? e.target.closest('#rPriceSeg .seg-btn') : null;
+      if(seg){ S.priceMode = seg.getAttribute('data-k'); renderVr(cid); return; }
+      chipClick(e);
+    });
+  }
+
+  function renderVr(cid){
+    if(!vrHas(cid)) return;
+    var filter = S.vf[cid] || 'all';
+    var VD = volData(cid, filter);
+    var RD = rentData(cid, filter);
+
+    /* 칩 (두 섹션 연동) */
+    var chips = '<button class="chip" type="button" data-vf="all" aria-pressed="' + (filter === 'all') + '">전체</button>';
+    vrTypeIds(cid).forEach(function(tid){
+      chips += '<button class="chip" type="button" data-vf="' + tid + '" aria-pressed="' + (filter === tid) + '">' + tid + '평</button>';
+    });
+    ['vChips', 'rChips'].forEach(function(id){ var el = document.getElementById(id); if(el) el.innerHTML = chips; });
+    var hint = document.getElementById('rentHint');
+    if(hint) hint.textContent = CX[cid].short + (filter === 'all' ? '' : ' · ' + filter + '평') + ' · 전세·월세 실거래';
+
+    /* ── 1) 월별 거래량 ── */
+    var cur = VD.counts[11], prev = VD.counts[10], yoy = VD.yoy, d = cur - prev;
+    document.getElementById('vStats').innerHTML =
+      '<div class="cell"><div class="k">이번 달 <span class="tag-now">진행 중</span></div>' +
+        '<div class="v num">' + cur + '<small>건</small></div>' +
+        '<div class="s">12.01~12.23 기준</div></div>' +
+      '<div class="cell"><div class="k">전월 (11월)</div>' +
+        '<div class="v num">' + prev + '<small>건</small></div>' +
+        '<div class="s">' + (d === 0 ? '변동 없음' : (d < 0 ? '<span class="down-tx">▼ ' : '<span class="up-tx">▲ ') + Math.abs(d) + '건</span>') + '</div></div>' +
+      '<div class="cell"><div class="k">전년동월 (2025.12)</div>' +
+        '<div class="v num">' + yoy + '<small>건</small></div>' +
+        '<div class="s">' + (cur === yoy ? '작년과 같음' : ((cur > yoy ? '<span class="up-tx">▲ ' : '<span class="down-tx">▼ ') + Math.abs(cur - yoy) + '건</span>')) + ' · 진행 중</div></div>';
+    drawVolBars(VD.counts);
+    document.getElementById('vNote').innerHTML = '<b>국토교통부 실거래가(계약일 기준)</b> · 네이버페이 부동산 단지 실거래가를 2026-12-23에 조회한 값입니다. 12월은 12.23까지 신고분(진행 중)이라 전년동월(2025년 12월 전체)과 기간이 다릅니다. 계약 후 신고까지 시차가 있어 최근 1~2개월은 나중에 늘어날 수 있고, 계약취소 건은 뺐습니다.' +
+      (cid === 'misa' ? ' 미사는 같은 전용면적 타입(98A·98AN 등)의 실거래 목록이 같아 한 번만 집계했습니다.' : '');
+    var sList = VD.recent.slice(0, 5);
+    var sHtml = '<div class="rc-head"><span class="t">최근 매매 실거래</span><span class="h">최신 ' + sList.length + '건 · 계약일 기준</span></div>';
+    sList.forEach(function(x){
+      sHtml += '<div class="rc-row"><span class="rc-date num">' + esc(x.date.slice(5).replace('-', '.')) + '</span>' +
+        '<span class="rc-tag">' + esc(x.tid) + '평</span>' +
+        '<span class="rc-price num">' + won(x.price) + '</span>' +
+        '<span class="rc-floor">' + esc(x.floor) + '</span></div>';
+    });
+    document.getElementById('vRecent').innerHTML = sHtml;
+
+    /* ── 2) 전월세 KPI ── */
+    var li = lastIdx(RD.rate);
+    var liPrev = li > 0 ? lastIdx(RD.rate.slice(0, li)) : -1;
+    var nowRate = li >= 0 ? RD.rate[li] : null;
+    var prevRate = liPrev >= 0 ? RD.rate[liPrev] : null;
+    var rD = (nowRate != null && prevRate != null) ? r1(nowRate - prevRate) : null;
+    var streak = computeStreak(RD.rate);
+    var jN = RD.jc[11], mN = RD.mc[11], jP = RD.jc[10], mP = RD.mc[10];
+    var totN = jN + mN, totP = jP + mP;
+    var shareNow = totN ? Math.round(jN / totN * 100) : null;
+    var sharePrev = totP ? Math.round(jP / totP * 100) : null;
+    var rateK = '전세가율' + (li === 11 ? '' : (li >= 0 ? ' <span class="tag-now">' + (li + 1) + '월 기준</span>' : ''));
+    var rateSub = li === 11 ? ('전월 대비 ' + deltaSpan(rD, '%p')) : (li >= 0 ? '12월 거래 없음' : '거래 없음');
+    document.getElementById('rKpi').innerHTML =
+      '<div class="cell key"><div class="k">' + rateK + '</div>' +
+        '<div class="v num">' + (nowRate != null ? nowRate.toFixed(1) + '<small>%</small>' : '—') + '</div>' +
+        '<div class="s">' + rateSub + '<br>' + (streak >= 2 ? (streak + '개월 연속 상승') : '매매 중위 호가 대비') + '</div></div>' +
+      '<div class="cell"><div class="k">전세 거래량 (12월)</div>' +
+        '<div class="v num">' + jN + '<small>건</small></div>' +
+        '<div class="s">' + (jN === jP ? ('전월 ' + jP + '건과 같음') : ('전월 ' + jP + '건 ' + deltaSpan(jN - jP, '건'))) + '<br>' +
+          (shareNow == null ? '12월 전월세 거래 없음' : ('전세 비중 ' + shareNow + '%')) + '</div></div>' +
+      '<div class="cell"><div class="k">월세 거래량 (12월)</div>' +
+        '<div class="v num">' + mN + '<small>건</small></div>' +
+        '<div class="s">' + (mN === mP ? ('전월 ' + mP + '건과 같음') : ('전월 ' + mP + '건 ' + deltaSpan(mN - mP, '건'))) + '<br>' +
+          (shareNow == null ? '12월 전월세 거래 없음' : ('월세 비중 ' + (100 - shareNow) + '%')) + '</div></div>';
+
+    /* ── 3) 가격 변화 추이 ── */
+    var mode = S.priceMode || 'jeonse';
+    var arr, kind, color, unitTxt, aria;
+    if(mode === 'rate'){ arr = RD.rate; kind = 'pct'; color = '#33423c'; unitTxt = '2026년 월별 전세가율 (%)'; aria = '2026년 월별 전세가율 꺾은선 차트'; }
+    else if(mode === 'wolse'){ arr = RD.wconv; kind = 'eok'; color = '#b07a2a'; unitTxt = '2026년 월별 월세 환산보증금 · 전환율 ' + (DATA.rent.convRatePct || 5.2) + '% 가정'; aria = '2026년 월별 월세 환산보증금 꺾은선 차트'; }
+    else { arr = RD.javg; kind = 'eok'; color = '#0f7f64'; unitTxt = '2026년 월별 전세 평균 보증금'; aria = '2026년 월별 전세 평균 보증금 꺾은선 차트'; }
+    document.getElementById('pcUnit').textContent = unitTxt;
+    Array.prototype.forEach.call(document.querySelectorAll('#rPriceSeg .seg-btn'), function(x){
+      x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === mode));
+    });
+    drawRentLine(arr, kind, color, aria);
+
+    var pli = lastIdx(arr);
+    var foot = '';
+    if(pli >= 0){
+      var pprev = pli > 0 ? lastIdx(arr.slice(0, pli)) : -1;
+      var pPrevv = pprev >= 0 ? arr[pprev] : null;
+      var mName = (pli + 1) + '월';
+      var chgPct = pPrevv ? r1((arr[pli] - pPrevv) / pPrevv * 100) : null;
+      var stale = pli < 11 ? (' · 12월은 해당 실거래 없음') : '';
+      if(mode === 'rate'){
+        foot = '<div class="pc-line"><span class="pc-main">' + mName + ' 전세가율 <b>' + arr[pli].toFixed(1) + '%</b> ' + deltaSpan(rD, '%p') + '</span>' +
+          '<span class="pc-sub">' + (pprev >= 0 ? (pprev + 1) + '월 ' + pPrevv.toFixed(1) + '%' : '') + stale + '</span></div>';
+      } else if(mode === 'wolse'){
+        foot = '<div class="pc-line"><span class="pc-main">' + mName + ' 월세 환산 <b>' + won(arr[pli]) + '</b> ' + deltaSpan(chgPct, '%') + '</span>' +
+          '<span class="pc-sub">' + (pprev >= 0 ? (pprev + 1) + '월 ' + won(pPrevv) : '') + stale + '</span></div>' +
+          '<div class="cond-line"><b>' + mName + ' 평균 월세 조건</b> · 보증금 ' + comma(RD.wdep[pli]) + ' / 월 ' + comma(RD.wrent[pli]) + ' (만원) · 전환율 ' + (DATA.rent.convRatePct || 5.2) + '% 가정으로 환산</div>';
+      } else {
+        foot = '<div class="pc-line"><span class="pc-main">' + mName + ' 전세 평균 <b>' + won(arr[pli]) + '</b> ' + deltaSpan(chgPct, '%') + '</span>' +
+          '<span class="pc-sub">' + (pprev >= 0 ? (pprev + 1) + '월 ' + won(pPrevv) : '') + stale + '</span></div>';
+      }
+    }
+    document.getElementById('rPriceFoot').innerHTML = foot;
+
+    var strip = '<div class="rs-top"><span class="rs-t">전세가율 추이 · 최근 4개월</span>';
+    if(li >= 0){
+      var pill;
+      if(streak >= 2) pill = '▲ ' + r1(RD.rate[li] - RD.rate[li - streak]).toFixed(1) + '%p · ' + streak + '개월 연속 상승';
+      else if(rD != null) pill = (rD >= 0 ? '▲ ' : '▼ ') + Math.abs(rD).toFixed(1) + '%p 전월 대비';
+      else pill = '전세가율 ' + nowRate.toFixed(1) + '%';
+      strip += '<span class="rs-pill">' + pill + '</span>';
+    }
+    strip += '</div><div class="rs-grid">';
+    for(var ri = 8; ri < 12; ri++){
+      strip += '<div class="rs-cell' + (ri === 11 ? ' now' : '') + '"><span class="m">' + (ri + 1) + '월</span><span class="val num">' + (RD.rate[ri] != null ? RD.rate[ri].toFixed(1) + '%' : '—') + '</span></div>';
+    }
+    strip += '</div>';
+    document.getElementById('rRateStrip').innerHTML = strip;
+
+    /* ── 4) 월별 전월세 거래량 ── */
+    drawRentStack(RD);
+    var mShare = shareNow == null ? null : (100 - shareNow);
+    document.getElementById('rVolFoot').innerHTML =
+      '<span>12월 <b>전세 ' + jN + '건</b>' + (shareNow != null ? '(' + shareNow + '%)' : '') + ' · <b>월세 ' + mN + '건</b>' + (mShare != null ? '(' + mShare + '%)' : '') + '</span>' +
+      '<span class="sep">|</span><span>12.01~12.23 진행 중 · 실거래</span>';
+
+    /* ── 5) 최근 전월세 실거래 ── */
+    var dList = RD.deals.slice(0, 6);
+    var rHtml = '<div class="rc-head"><span class="t">최근 전월세 실거래</span><span class="h">신규·갱신 포함 · 최신 ' + dList.length + '건</span></div>';
+    dList.forEach(function(dd){
+      var price = dd.k === 'j' ? won(dd.p) : (comma(dd.dep) + '/' + comma(dd.rent));
+      rHtml += '<div class="rc-row rn-row">' +
+        '<span class="rc-date num">' + esc(dd.d.slice(5).replace('-', '.')) + '</span>' +
+        '<span class="rc-tag">' + esc(dd.tid) + '평</span>' +
+        '<span class="rn-kind ' + (dd.k === 'j' ? 'jeonse' : 'wolse') + '">' + (dd.k === 'j' ? '전세' : '월세') + '</span>' +
+        '<span class="rc-price num">' + price + '</span>' +
+        '<span class="rn-flag ' + (dd.r ? 'renew' : 'new') + '">' + (dd.r ? '갱신' : '신규') + '</span>' +
+        '<span class="rc-floor">' + esc(dd.f || '') + '</span></div>';
+    });
+    document.getElementById('rRecent').innerHTML = rHtml;
+
+    /* ── 6) 한 줄 시장 해석 ── */
+    var ins;
+    if(li < 0){
+      ins = '전세 실거래가 없어 전세가율을 계산하지 못했습니다.';
+    } else {
+      var mnName = (li + 1) + '월';
+      if(streak >= 2){
+        ins = '전세가율이 ' + streak + '개월 연속 상승 중(' + (li - streak + 1) + '월 ' + RD.rate[li - streak].toFixed(1) + '% → ' + mnName + ' ' + RD.rate[li].toFixed(1) + '%)이고 ';
+      } else if(rD != null && rD > 0){
+        ins = mnName + ' 전세가율이 전월 대비 ' + rD.toFixed(1) + '%p 올랐고(' + RD.rate[li].toFixed(1) + '%) ';
+      } else if(rD != null && rD < 0){
+        ins = mnName + ' 전세가율이 전월 대비 ' + Math.abs(rD).toFixed(1) + '%p 내렸고(' + RD.rate[li].toFixed(1) + '%) ';
+      } else {
+        ins = mnName + ' 전세가율은 ' + RD.rate[li].toFixed(1) + '%이고 ';
+      }
+      if(totN === 0){
+        ins = mnName + ' 전세가율은 ' + RD.rate[li].toFixed(1) + '%입니다. 12월(12.01~12.23)은 아직 전월세 실거래 신고가 없고, 지난달(11월)은 전세 ' + jP + '건 · 월세 ' + mP + '건이었습니다.';
+      } else if(sharePrev == null){
+        ins += '12월 전세 거래 비중은 ' + shareNow + '%입니다.';
+      } else if(shareNow > sharePrev){
+        ins += '전세 거래 비중이 ' + shareNow + '%(전월 ' + sharePrev + '%)로 커졌습니다. 매매 하단을 받치는지 함께 체크하기 좋습니다.';
+      } else if(shareNow < sharePrev){
+        ins += '전세 거래 비중은 ' + shareNow + '%(전월 ' + sharePrev + '%)로 줄었습니다. 매매 하단과 월세 전환 흐름을 함께 지켜보세요.';
+      } else {
+        ins += '전세 거래 비중은 ' + shareNow + '%로 전월과 같습니다.';
+      }
+    }
+    document.getElementById('rInsight').innerHTML =
+      '<div class="in-head"><span class="in-t"><i aria-hidden="true"></i>한 줄 시장 해석</span></div><p>' + esc(ins) + '</p>';
+  }
+
   /* ── render ─────────────────────────────── */
   function render(){
     renderWeekPick();
@@ -1152,7 +1728,7 @@ table.tt tr:hover td{background:#fbfcfa}
     clearTimeout(rt);
     rt = setTimeout(function(){
       setTopbarVar();
-      if(S.tab !== 'overview') drawChart(S.tab);
+      if(S.tab !== 'overview'){ drawChart(S.tab); if(vrHas(S.tab)) renderVr(S.tab); }
     }, 160);
   });
 
