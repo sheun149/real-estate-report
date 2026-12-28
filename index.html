@@ -309,6 +309,42 @@
   .tstat b{color:var(--ink);font-weight:800}
   .tstat .hl{color:var(--blue-dk)}
   .trhit{cursor:pointer}
+  /* v10 · 장기 추이 3안: 차트 전환 탭 (1카드 1차트) */
+  .ftabcard[data-k="sale"]{--kc:#3182F6; --kc-ink:#1F63D6}
+  .ftabcard[data-k="jeonse"]{--kc:#0D9488; --kc-ink:#0B7C72}
+  .ftabcard[data-k="ratio"]{--kc:#7C3AED; --kc-ink:#6D28D9}
+  .ftabcard[data-k="vol"]{--kc:#D97706; --kc-ink:#B45309}
+  .ftabcard[data-k="gap"]{--kc:#334155; --kc-ink:#0F172A}
+  .ftabcard .pseg button.on{color:var(--kc-ink)}
+  .ftabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#EEF2F7;border-radius:12px;padding:3px;margin:0 0 8px}
+  .ftabs.ftabs5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ftab{min-height:36px;border-radius:9px;font-size:11.8px;font-weight:700;color:#6B7684;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 2px}
+  .ftab[data-k="sale"]{--kc:#3182F6; --kc-ink:#1F63D6}
+  .ftab[data-k="jeonse"]{--kc:#0D9488; --kc-ink:#0B7C72}
+  .ftab[data-k="ratio"]{--kc:#7C3AED; --kc-ink:#6D28D9}
+  .ftab[data-k="vol"]{--kc:#D97706; --kc-ink:#B45309}
+  .ftab[data-k="gap"]{--kc:#334155; --kc-ink:#0F172A}
+  .ftab .kdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--kc);flex:none;opacity:.42}
+  .ftabs5 .ftab{min-height:40px;font-size:11.2px;gap:4px;padding:0 1px}
+  .ftabs5 .ftab .kdot{width:6px;height:6px}
+  .ftab.on{background:#fff;color:var(--kc-ink);font-weight:800;box-shadow:0 1px 3px rgba(23,31,40,.10)}
+  .ftab.on .kdot{opacity:1}
+  .ftcap{margin:0 2px 6px;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.35}
+  @media (max-width:374px){.ftab{font-size:11px;gap:4px}.ftabs5 .ftab{font-size:10.6px;gap:3px}}
+  .fhead h3{display:inline-flex;align-items:center;gap:7px}
+  .fhead .kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kc,#191F28);box-shadow:0 0 0 3px var(--kc-soft,rgba(25,31,40,.10));flex:none}
+  .flistcard[data-k="listing"]{--kc:#191F28; --kc-soft:rgba(25,31,40,.10)}
+  .flistcard .fhead{margin:0 2px 5px}
+  #flowSec > .prange{margin:0 3px 9px}
+  #flowSec > .ffn{margin:12px 3px 0}
+  #flowSec #flowListCard{margin-top:14px}
+  /* 상급지 비교 · 전세가율 탭: 내 단지 보라 실선 · 상급지 슬레이트 점선 */
+  .blg.jrlg i{border-top-color:#7C3AED}
+  .blg.jrlg i.dash{border-top-color:#64748B}
+  .bchips.jrc .bchip.mine{background:#EFE8FE;color:#6D28D9}
+  .bchips.jrc .bchip.sup{background:#EEF1F5;color:#475569}
+  .bchips.jrc .bchip.mine i{border-top-color:#7C3AED}
+  .bchips.jrc .bchip.sup i{border-top-color:#64748B}
   .tcap{margin:0 2px 5px;font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.4}
 
   /* footer */
@@ -720,9 +756,12 @@
 
   <section class="sec" id="flowSec">
     <div class="sec-head"><h2>장기 추이 · 거래량</h2><span class="hint" id="flowHint"></span></div>
-    <div class="card">
+    <div class="prange" id="flowGuide">차트마다 기간을 따로 고를 수 있어요 · 국토부 실거래(계약일 기준) · 12월 진행 중 · 차트를 탭하면 월별 수치</div>
+    <div class="card ftabcard" id="flowCard" data-k="sale">
       <div id="flowBody"></div>
     </div>
+    <div class="card flistcard" id="flowListCard" data-k="listing"></div>
+    <div class="ffn" id="flowFoot"></div>
   </section>
   </div><!-- /detailWrap -->
 
@@ -737,14 +776,9 @@
       <div class="card" id="benchJudge"></div>
     </section>
 
-    <section class="sec" id="benchGapChartSec">
-      <div class="sec-head"><h2>갭 차트</h2><span class="hint">갈아타기 유리 · 불리 구간</span></div>
-      <div class="card" id="benchGapChart"></div>
-    </section>
-
     <section class="sec" id="benchTrendSec">
       <div class="sec-head"><h2>장기 추이 비교</h2><span class="hint" id="benchTrendHint"></span></div>
-      <div class="card" id="benchTrend"></div>
+      <div class="card ftabcard" id="benchTrend" data-k="sale"></div>
     </section>
 
     <section class="sec" id="benchRatioSec">
@@ -860,7 +894,7 @@
     { l: '호가 괴리' }, { l: '인하·인상' }, { l: '전세 수급' }, { l: '전고점 회복' }
   ];
   var CX_ORDER = ['anhwa', 'misa'];
-  var state = { mode: 'report', view: -1, sel: 0, tyByCx: { anhwa: '20', misa: '30' }, infoOpen: { anhwa: false, misa: false }, moveTab: 'out', flowMode: 'all', trendRangeSale: 'all', trendRangeJeonse: 'all', trendRangeRatio: 'all', trendRangeVol: 'all', trendSel: null, oSel: null, rSel: null, hSel: null, bPair: 1, bMineTab: 'misa', bSupSel: { anhwa: 0, misa: 1 }, bRangeSale: 'all', bRangeJeonse: 'all', bRangeRatio: 'all', bRangeVol: 'all', bRangePriceRatio: 'all', bRangeGap: 'all', bRangeGapc: 'all', bGapMode: 'amt', bVolMode: 'all', bVolBasis: 'count', bLagBasis: '3m', bPick: null, cashVals: null, cashHouse: 1, bSaleView: 'split', bJeonseView: 'split', wRange: 'all', wPol: true, wMine: 'anhwa|23', wTl: 'all', wEv: null };
+  var state = { mode: 'report', view: -1, sel: 0, tyByCx: { anhwa: '20', misa: '30' }, infoOpen: { anhwa: false, misa: false }, moveTab: 'out', flowMode: 'all', flowTab: 'sale', trendRangeSale: 'all', trendRangeJeonse: 'all', trendRangeRatio: 'all', trendRangeVol: 'all', trendSel: null, oSel: null, rSel: null, hSel: null, bPair: 1, bMineTab: 'misa', bSupSel: { anhwa: 0, misa: 1 }, bRangeSale: 'all', bRangeJeonse: 'all', bRangeRatio: 'all', bRangeVol: 'all', bRangePriceRatio: 'all', bRangeGap: 'all', bRangeGapc: 'all', bGapMode: 'amt', bVolMode: 'all', bVolBasis: 'count', bLagBasis: '3m', bPick: null, bTrendTab: 'sale', cashVals: null, cashHouse: 1, bSaleView: 'split', bJeonseView: 'split', wRange: 'all', wPol: true, wMine: 'anhwa|23', wTl: 'all', wEv: null };
   var OV = { trades: [], listings: [] };
   var RD = { listings: [] };
   var HT = null;
@@ -1799,7 +1833,7 @@
     var arr1, arr2 = null, arr3 = null, color, fillCol = '', yFmt, aria, barArr = null;
     if(kind === 'sale'){ arr1 = hh.saleAvg; arr2 = hh.saleMin; arr3 = hh.saleMax; color = '#3182F6'; fillCol = 'rgba(49,130,246,.13)'; yFmt = farS; aria = '매매가 추이'; barArr = hh.saleN; }
     else if(kind === 'jeonse'){ arr1 = hh.jeonseAvg; color = '#0D9488'; yFmt = farS; aria = '전세가 추이'; barArr = hh.jeonseN; }
-    else { arr1 = hh.ratio; color = '#0D9488'; yFmt = function(v){ return v + '%'; }; aria = '전세가율 추이'; }
+    else { arr1 = hh.ratio; color = '#7C3AED'; yFmt = function(v){ return v + '%'; }; aria = '전세가율 추이'; }
 
     var mn = Infinity, mx = -Infinity;
     for(var j = 0; j < n; j++){
@@ -2064,6 +2098,8 @@
     var hh = D.history[c.key];
     var seq = hh.months;
     var mode = state.flowMode;
+    var tab = state.flowTab || 'sale';
+    if(tab !== 'sale' && tab !== 'jeonse' && tab !== 'ratio' && tab !== 'vol') tab = 'sale';
     // v6 · 차트별 독립 기간 (매매가·전세가·전세가율·거래량)
     var rkS = state.trendRangeSale || 'all', rkJ = state.trendRangeJeonse || 'all', rkR = state.trendRangeRatio || 'all', rkV = state.trendRangeVol || 'all';
     var winS = trendWindow(c, rkS), winJ = trendWindow(c, rkJ), winR = trendWindow(c, rkR), winV = trendWindow(c, rkV);
@@ -2075,44 +2111,53 @@
       return win.i1;
     }
 
-    var html = '';
-    html += '<div class="prange" style="margin-top:0">차트마다 기간을 따로 고를 수 있어요 · 국토부 실거래(계약일 기준) · 12월 진행 중 · 차트를 탭하면 월별 수치</div>';
-
-    var s1 = selFor('sale', winS), p1 = !!(state.trendSel && state.trendSel.chart === 'sale');
-    html += '<div class="fhead"><h3>매매가 추이</h3><span class="fsub">월별 평균 · 밴드 최저~최고 · 아래 막대 = 거래량</span></div>';
-    html += rangeSegHtml('trange', 'sale', rkS, '매매가 추이');
-    html += trLineChart('sale', hh, winS, s1);
-    html += trStatHtml('sale', hh, s1, mode, p1);
-
-    var s2 = selFor('jeonse', winJ), p2 = !!(state.trendSel && state.trendSel.chart === 'jeonse');
-    html += '<div class="fhead"><h3>전세가 추이</h3><span class="fsub">월평균 전세 실거래가 · 아래 막대 = 거래량</span></div>';
-    html += rangeSegHtml('trange', 'jeonse', rkJ, '전세가 추이');
-    html += trLineChart('jeonse', hh, winJ, s2);
-    html += trStatHtml('jeonse', hh, s2, mode, p2);
-
-    var s3 = selFor('ratio', winR), p3 = !!(state.trendSel && state.trendSel.chart === 'ratio');
-    html += '<div class="fhead"><h3>전세가율 추이</h3><span class="fsub">월 전세 평균 ÷ 같은 달 매매 평균 · 12월 진행 중</span></div>';
-    html += rangeSegHtml('trange', 'ratio', rkR, '전세가율 추이');
-    html += trLineChart('ratio', hh, winR, s3);
-    html += trStatHtml('ratio', hh, s3, mode, p3);
-    html += '<div class="rnote">전세가율 = 그 달 전세 실거래 평균 ÷ 매매 실거래 평균(매매 거래가 없는 달은 직전 유효월 평균) · 상단 요약·오버레이의 부동산원·중위 호가 기준과 달라요. 표본이 1~2건인 달은 변동이 커요.</div>';
-
-    var s4 = selFor('vol', winV), p4 = !!(state.trendSel && state.trendSel.chart === 'vol');
-    html += '<div class="fhead"><h3>거래량 추이</h3><span class="fsub">월별 계약 건수 · 12월은 진행 중</span></div>';
-    html += rangeSegHtml('trange', 'vol', rkV, '거래량 추이');
-    html += '<div class="fseg" role="tablist" aria-label="거래 유형 선택">' + FLOW_MODES.map(function(fm){
-      return '<button type="button" class="' + (fm.k === mode ? 'on' : '') + '" role="tab" aria-selected="' + (fm.k === mode ? 'true' : 'false') + '" data-act="flowmode" data-mode="' + fm.k + '">' + fm.l + '</button>';
+    // v10 · 3안: 차트 전환 탭 (1카드 1차트) — 매매가 | 전세가 | 전세가율 | 거래량
+    var TABS4 = [ { k: 'sale', l: '매매가' }, { k: 'jeonse', l: '전세가' }, { k: 'ratio', l: '전세가율' }, { k: 'vol', l: '거래량' } ];
+    var html = '<div class="ftabs" role="tablist" aria-label="장기 추이 차트 선택">' + TABS4.map(function(tb){
+      var on = tb.k === tab;
+      return '<button type="button" class="ftab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="flowtab" data-k="' + tb.k + '"><span class="kdot" aria-hidden="true"></span>' + tb.l + '</button>';
     }).join('') + '</div>';
-    if(mode === 'all'){
-      html += '<div class="flg"><span><i style="background:#3182F6"></i>매매</span><span><i style="background:#2DD4BF"></i>전세</span><span><i style="background:#FBBF24"></i>월세</span></div>';
-    } else {
-      html += '<div class="flg"><span><i style="background:' + FCOL[mode] + '"></i>' + FNAME[mode] + '만 보기</span></div>';
-    }
-    html += trVolumeChart(hh, winV, s4, mode);
-    html += trStatHtml('vol', hh, s4, mode, p4);
-    html += '<div class="fstat" id="flowStat">' + esc(volRangeText(hh, winV, mode)) + '</div>';
 
-    // 주간 매물 수 (6주) + 유동성 판정 — v2 유지
+    if(tab === 'sale'){
+      var s1 = selFor('sale', winS), p1 = !!(state.trendSel && state.trendSel.chart === 'sale');
+      html += '<div class="ftcap">월별 평균 · 밴드 최저~최고 · 아래 막대 = 거래량</div>';
+      html += rangeSegHtml('trange', 'sale', rkS, '매매가 추이');
+      html += trLineChart('sale', hh, winS, s1);
+      html += trStatHtml('sale', hh, s1, mode, p1);
+    } else if(tab === 'jeonse'){
+      var s2 = selFor('jeonse', winJ), p2 = !!(state.trendSel && state.trendSel.chart === 'jeonse');
+      html += '<div class="ftcap">월평균 전세 실거래가 · 아래 막대 = 거래량</div>';
+      html += rangeSegHtml('trange', 'jeonse', rkJ, '전세가 추이');
+      html += trLineChart('jeonse', hh, winJ, s2);
+      html += trStatHtml('jeonse', hh, s2, mode, p2);
+    } else if(tab === 'ratio'){
+      var s3 = selFor('ratio', winR), p3 = !!(state.trendSel && state.trendSel.chart === 'ratio');
+      html += '<div class="ftcap">월 전세 평균 ÷ 같은 달 매매 평균 · 12월 진행 중</div>';
+      html += rangeSegHtml('trange', 'ratio', rkR, '전세가율 추이');
+      html += trLineChart('ratio', hh, winR, s3);
+      html += trStatHtml('ratio', hh, s3, mode, p3);
+      html += '<div class="rnote">전세가율 = 그 달 전세 실거래 평균 ÷ 매매 실거래 평균(매매 거래가 없는 달은 직전 유효월 평균) · 상단 요약·오버레이의 부동산원·중위 호가 기준과 달라요. 표본이 1~2건인 달은 변동이 커요.</div>';
+    } else {
+      var s4 = selFor('vol', winV), p4 = !!(state.trendSel && state.trendSel.chart === 'vol');
+      html += '<div class="ftcap">월별 계약 건수 · 12월은 진행 중</div>';
+      html += rangeSegHtml('trange', 'vol', rkV, '거래량 추이');
+      html += '<div class="fseg" role="tablist" aria-label="거래 유형 선택">' + FLOW_MODES.map(function(fm){
+        return '<button type="button" class="' + (fm.k === mode ? 'on' : '') + '" role="tab" aria-selected="' + (fm.k === mode ? 'true' : 'false') + '" data-act="flowmode" data-mode="' + fm.k + '">' + fm.l + '</button>';
+      }).join('') + '</div>';
+      if(mode === 'all'){
+        html += '<div class="flg"><span><i style="background:#3182F6"></i>매매</span><span><i style="background:#2DD4BF"></i>전세</span><span><i style="background:#FBBF24"></i>월세</span></div>';
+      } else {
+        html += '<div class="flg"><span><i style="background:' + FCOL[mode] + '"></i>' + FNAME[mode] + '만 보기</span></div>';
+      }
+      html += trVolumeChart(hh, winV, s4, mode);
+      html += trStatHtml('vol', hh, s4, mode, p4);
+      html += '<div class="fstat" id="flowStat">' + esc(volRangeText(hh, winV, mode)) + '</div>';
+    }
+    document.getElementById('flowBody').innerHTML = html;
+    var fcEl = document.getElementById('flowCard');
+    if(fcEl) fcEl.setAttribute('data-k', tab);
+
+    // 주간 매물 수 (6주) + 유동성 판정 — v2 유지 · 3안: 별도 독립 흰 카드
     var h = D.hist[cid][tid];
     var hxL = 16, hxR = 330, hyT = 16, hyB = 62;
     var cnt = h.map(function(x){ return x.count; });
@@ -2124,7 +2169,7 @@
     hs += '<line x1="' + hxL + '" x2="' + hxR + '" y1="' + hyB + '" y2="' + hyB + '" stroke="#E5EAF0" stroke-width="1"/>';
     h.forEach(function(row, i){
       var cx = hxL + hcw * (i + 0.5), y0 = hy(row.count);
-      hs += '<rect x="' + (cx - 14).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="28" height="' + (hyB - y0).toFixed(1) + '" rx="5" fill="' + (i === h.length - 1 ? '#3182F6' : '#C9DDFB') + '"/>';
+      hs += '<rect x="' + (cx - 14).toFixed(1) + '" y="' + y0.toFixed(1) + '" width="28" height="' + (hyB - y0).toFixed(1) + '" rx="5" fill="' + (i === h.length - 1 ? '#191F28' : '#CBD5E1') + '"/>';
       hs += '<text x="' + cx.toFixed(1) + '" y="' + (y0 - 5).toFixed(1) + '" font-size="10" font-weight="800" fill="#191F28" text-anchor="middle">' + row.count + '</text>';
       hs += '<text x="' + cx.toFixed(1) + '" y="' + (hyB + 14) + '" class="t-mo" text-anchor="middle">' + esc(row.short) + '</text>';
     });
@@ -2139,12 +2184,14 @@
       rawTxt = '원문(중개사 등록) ' + seq2.join(' → ') + '건' + (firstRaw > 0 ? ' · ' + h[firstRaw].short + '부터' : '');
     }
     var fv = D.flowVerdict[cid + '|' + tid];
-    html += '<div class="fhead"><h3>주간 매물 수</h3><span class="fsub">최근 6주 · 고유 유닛(묶기) 기준</span></div>';
-    html += hs;
-    if(rawTxt) html += '<div class="rnote">' + esc(rawTxt) + '</div>';
-    html += '<div class="vd"><span class="vtag b-' + fv.tone + '">유동성 · ' + esc(fv.tag) + '</span><div class="vtext">' + esc(fv.text) + '</div></div>';
-    html += '<div class="ffn">국토교통부 실거래가(계약일 기준) · 12월은 12.27 기준 진행 중 · 계약취소 제외 · 장기 추이는 2015.01(미사는 입주 시점)부터 · 월세는 건수 기준<br/>실선 = 연속 거래 구간 · 점선 = 거래 0건 달 연결(실제 거래 없음) · 매매가·전세가 그래프 아래 막대 = 월 거래 건수(0건 달은 바닥 빈칸)</div>';
-    document.getElementById('flowBody').innerHTML = html;
+    var lhtml = '<div class="fhead"><h3><span class="kdot" aria-hidden="true"></span>주간 매물 수</h3><span class="fsub">최근 6주 · 고유 유닛(묶기) 기준</span></div>';
+    lhtml += hs;
+    if(rawTxt) lhtml += '<div class="rnote">' + esc(rawTxt) + '</div>';
+    lhtml += '<div class="vd"><span class="vtag b-' + fv.tone + '">유동성 · ' + esc(fv.tag) + '</span><div class="vtext">' + esc(fv.text) + '</div></div>';
+    var flEl = document.getElementById('flowListCard');
+    if(flEl) flEl.innerHTML = lhtml;
+    var ffEl = document.getElementById('flowFoot');
+    if(ffEl) ffEl.innerHTML = '국토교통부 실거래가(계약일 기준) · 12월은 12.27 기준 진행 중 · 계약취소 제외 · 장기 추이는 2015.01(미사는 입주 시점)부터 · 월세는 건수 기준<br/>실선 = 연속 거래 구간 · 점선 = 거래 0건 달 연결(실제 거래 없음) · 매매가·전세가 그래프 아래 막대 = 월 거래 건수(0건 달은 바닥 빈칸)';
   }
 
   // ============================================================
@@ -2738,7 +2785,7 @@
       }
       return '<span class="bchip ' + cls + '"><i></i>' + esc(name) + ' ' + tail + '</span>';
     }
-    return '<div class="bchips">' + one('m', fM, lM) + one('s', fS, lS) + '</div>';
+    return '<div class="bchips' + (kind === 'jrate' ? ' jrc' : '') + '">' + one('m', fM, lM) + one('s', fS, lS) + '</div>';
   }
   function bIndexNote(kind, p, win){
     var sp = bSpec(kind, p);
@@ -2886,6 +2933,12 @@
     var sp = bSpec(kind, p), seq = p.months, i0 = win.i0, n = win.n;
     var xL = BX_L, xR = BX_R, yT = 22, yB = 204;
     var hasBars = (kind === 'sale' || kind === 'jeonse');
+    // v10 · 전세가율 비교(jrate): 내 단지 보라 실선(#7C3AED) · 상급지 슬레이트 점선(#64748B)
+    var isJr = (kind === 'jrate');
+    var CM = isJr ? '#7C3AED' : BCOL.m, CS = isJr ? '#64748B' : BCOL.s;
+    var CTXM = isJr ? '#6D28D9' : BCOLTX.m, CTXS = isJr ? '#475569' : BCOLTX.s;
+    function sBg(k){ return isJr ? (k === 'm' ? '#EFE8FE' : '#EEF1F5') : BSOFT[k]; }
+    function sTx(k){ return k === 'm' ? CTXM : CTXS; }
     var vT = yB + 6, vH = 44, vB = vT + vH;
     var bottom = hasBars ? vB : yB;
     var H = hasBars ? (bottom + 28) : 228;
@@ -2948,8 +3001,8 @@
       }
     }
     var series = [
-      { k: 's', arr: ws, col: BCOL.s, dash: '5.5 3.4' },
-      { k: 'm', arr: wm, col: BCOL.m, dash: '' }
+      { k: 's', arr: ws, col: CS, dash: '5.5 3.4' },
+      { k: 'm', arr: wm, col: CM, dash: '' }
     ];
     series.forEach(function(sd){
       var d = '', pen = false;
@@ -3004,17 +3057,17 @@
       if(!troughIsLast && ext.minI !== ext.maxI) body += '<circle cx="' + X(ext.minI).toFixed(1) + '" cy="' + Y(ext.min).toFixed(1) + '" r="3.9" fill="#fff" stroke="' + sd.col + '" stroke-width="2.2"/>';
       var fullLast = bFmt(lv, unit, true), bMax = bFmt(ext.max, unit, true), bMin = bFmt(ext.min, unit, true);
       if(peakIsLast && troughIsLast){
-        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신 ' + fullLast, fs: 9.3, col: sd.col, bg: BSOFT[sd.k], filled: true, r: 4.8 });
+        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신 ' + fullLast, fs: 9.3, col: sd.col, bg: sBg(sd.k), filled: true, r: 4.8 });
       } else if(peakIsLast){
-        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신·고 ' + bMax, fs: 9.3, col: sd.col, bg: BSOFT[sd.k], filled: true, r: 4.8 });
-        troughItems.push({ x: X(ext.minI), y: Y(ext.min), text: '저 ' + bMin, fs: 8.7, col: BCOLTX[sd.k], bg: BSOFT[sd.k], filled: false, r: 3.9 });
+        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신·고 ' + bMax, fs: 9.3, col: sd.col, bg: sBg(sd.k), filled: true, r: 4.8 });
+        troughItems.push({ x: X(ext.minI), y: Y(ext.min), text: '저 ' + bMin, fs: 8.7, col: sTx(sd.k), bg: sBg(sd.k), filled: false, r: 3.9 });
       } else if(troughIsLast){
-        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신·저 ' + bMin, fs: 9.3, col: sd.col, bg: BSOFT[sd.k], filled: true, r: 4.8 });
-        peakItems.push({ x: X(ext.maxI), y: Y(ext.max), text: '고 ' + bMax, fs: 8.7, col: BCOLTX[sd.k], bg: BSOFT[sd.k], filled: false, r: 4.1 });
+        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신·저 ' + bMin, fs: 9.3, col: sd.col, bg: sBg(sd.k), filled: true, r: 4.8 });
+        peakItems.push({ x: X(ext.maxI), y: Y(ext.max), text: '고 ' + bMax, fs: 8.7, col: sTx(sd.k), bg: sBg(sd.k), filled: false, r: 4.1 });
       } else {
-        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신 ' + fullLast, fs: 9.3, col: sd.col, bg: BSOFT[sd.k], filled: true, r: 4.3 });
-        peakItems.push({ x: X(ext.maxI), y: Y(ext.max), text: '고 ' + bMax, fs: 8.7, col: BCOLTX[sd.k], bg: BSOFT[sd.k], filled: false, r: 4.1 });
-        troughItems.push({ x: X(ext.minI), y: Y(ext.min), text: '저 ' + bMin, fs: 8.7, col: BCOLTX[sd.k], bg: BSOFT[sd.k], filled: false, r: 3.9 });
+        latestItems.push({ x: X(ext.lastI), y: Y(lv), text: '최신 ' + fullLast, fs: 9.3, col: sd.col, bg: sBg(sd.k), filled: true, r: 4.3 });
+        peakItems.push({ x: X(ext.maxI), y: Y(ext.max), text: '고 ' + bMax, fs: 8.7, col: sTx(sd.k), bg: sBg(sd.k), filled: false, r: 4.1 });
+        troughItems.push({ x: X(ext.minI), y: Y(ext.min), text: '저 ' + bMin, fs: 8.7, col: sTx(sd.k), bg: sBg(sd.k), filled: false, r: 3.9 });
       }
     });
     var items = latestItems.concat(peakItems, troughItems);
@@ -3154,54 +3207,71 @@
   function benchTrendHtml(p){
     var h = '';
     var legend = '<div class="blg"><span><i></i>내 단지 ' + esc(p.mine.label) + '</span><span><i class="dash"></i>상급지 ' + esc(p.sup.short) + '</span></div>';
-    var w1 = bWin(p, 'sale');
-    var s1 = bselFor('sale', w1), p1 = !!(state.bPick && state.bPick.chart === 'sale');
-    var v1 = state.bSaleView || 'split';
-    h += '<div class="fhead"><h3>매매가 장기 추이 비교</h3><span class="fsub">월평균 실거래 · 아래 막대 = 거래량</span></div>';
-    h += bRangeSeg('sale', w1.rk);
-    h += bViewToggle('sale', v1);
-    h += bChipsHtml('sale', p, w1, v1);
-    if(v1 === 'index') h += bIndexNote('sale', p, w1);
-    h += bPriceChart('sale', p, w1, s1, v1);
-    h += bTrendStatHtml('sale', p, s1, p1);
-    if(p.trendCaveat) h += '<div class="bnote" style="color:var(--amber-ink)">' + esc(p.trendCaveat) + '</div>';
-
-    var w2 = bWin(p, 'jeonse');
-    var s2 = bselFor('jeonse', w2), p2 = !!(state.bPick && state.bPick.chart === 'jeonse');
-    var v2 = state.bJeonseView || 'split';
-    h += '<div class="fhead"><h3>전세가 장기 추이 비교</h3><span class="fsub">월평균 전세 실거래가 · 아래 막대 = 거래량</span></div>';
-    h += bRangeSeg('jeonse', w2.rk);
-    h += bViewToggle('jeonse', v2);
-    h += bChipsHtml('jeonse', p, w2, v2);
-    if(v2 === 'index') h += bIndexNote('jeonse', p, w2);
-    h += bPriceChart('jeonse', p, w2, s2, v2);
-    h += bTrendStatHtml('jeonse', p, s2, p2);
-
-    var w3 = bWin(p, 'jrate');
-    var s3 = bselFor('jrate', w3), p3 = !!(state.bPick && state.bPick.chart === 'jrate');
-    h += '<div class="fhead"><h3>전세가율 장기 추이 비교</h3><span class="fsub">월 전세 평균 ÷ 매매 평균 · 12월 진행 중</span></div>';
-    h += bRangeSeg('jrate', w3.rk);
-    h += bChipsHtml('jrate', p, w3, 'overlay');
-    h += bPriceChart('jrate', p, w3, s3, 'overlay');
-    h += bTrendStatHtml('jrate', p, s3, p3);
-    h += '<div class="bnote">전세가율 = 그 달 전세 실거래 평균 ÷ 매매 실거래 평균(매매 거래가 없는 달은 직전 유효월 평균) · 상단 요약·오버레이의 부동산원·중위 호가 기준과 달라요. 표본이 1~2건인 달은 변동이 커요.</div>';
-    h += '<div class="bnote" id="benchLineNote">실선 = 연속 거래 구간 · 점선 = 거래 0건 달 연결(실제 거래 없음) · 매매가·전세가 그래프 아래 막대 = 월 거래량(0건 달은 바닥 빈칸)</div>';
-
-    var w4 = bWin(p, 'vol');
-    var s4 = bselFor('vol', w4), p4 = !!(state.bPick && state.bPick.chart === 'vol');
-    h += '<div class="fhead"><h3>거래량 · 회전율 비교</h3><span class="fsub">월별 계약 건수 · 12월은 진행 중</span></div>';
-    h += bRangeSeg('vol', w4.rk);
-    h += '<div class="fseg" role="tablist" aria-label="거래 유형 선택">' + FLOW_MODES.map(function(fm){
-      return '<button type="button" class="' + (fm.k === state.bVolMode ? 'on' : '') + '" role="tab" aria-selected="' + (fm.k === state.bVolMode ? 'true' : 'false') + '" data-act="bvolmode" data-mode="' + fm.k + '">' + fm.l + '</button>';
+    // v10 · 3안: 차트 전환 탭 (1카드 1차트) — 매매가 | 전세가 | 전세가율 | 거래량
+    var tab = state.bTrendTab || 'sale';
+    if(tab !== 'sale' && tab !== 'jeonse' && tab !== 'ratio' && tab !== 'vol' && tab !== 'gap') tab = 'sale';
+    // v11 · 갭 차트를 5번째(맨 뒤) 탭으로 통합: 매매 | 전세 | 전세가율 | 거래 | 갭
+    var TABS5 = [ { k: 'sale', l: '매매' }, { k: 'jeonse', l: '전세' }, { k: 'ratio', l: '전세가율' }, { k: 'vol', l: '거래' }, { k: 'gap', l: '갭' } ];
+    h += '<div class="ftabs ftabs5" role="tablist" aria-label="상급지 비교 차트 선택">' + TABS5.map(function(tb){
+      var on = tb.k === tab;
+      return '<button type="button" class="ftab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="btrendtab" data-k="' + tb.k + '"><span class="kdot" aria-hidden="true"></span>' + tb.l + '</button>';
     }).join('') + '</div>';
-    h += '<div class="fseg" style="grid-template-columns:1fr 1fr;margin-top:-4px" role="tablist" aria-label="표시 기준">' +
-      '<button type="button" class="' + (state.bVolBasis === 'count' ? 'on' : '') + '" role="tab" aria-selected="' + (state.bVolBasis === 'count' ? 'true' : 'false') + '" data-act="bvolbasis" data-basis="count">건수</button>' +
-      '<button type="button" class="' + (state.bVolBasis === 'turn' ? 'on' : '') + '" role="tab" aria-selected="' + (state.bVolBasis === 'turn' ? 'true' : 'false') + '" data-act="bvolbasis" data-basis="turn">회전율(%)</button></div>';
-    h += legend;
-    h += bVolChart(p, w4, s4, state.bVolMode, state.bVolBasis);
-    h += bVolStatHtml(p, s4, state.bVolMode, state.bVolBasis, p4);
-    h += '<div class="bstat" id="bVolSum">' + bVolSummaryHtml(p, w4, state.bVolMode, state.bVolBasis) + '</div>';
-    h += '<div class="bnote">회전율 = 거래 건수 ÷ 평형별 세대수 × 100(%) · 세대수: ' + esc(p.mine.label) + ' ' + p.mine.households + ' · ' + esc(p.sup.short) + ' ' + p.sup.households + ' · 12월은 12.27 기준 진행 중 · 계약취소 제외</div>';
+
+    if(tab === 'sale'){
+      var w1 = bWin(p, 'sale');
+      var s1 = bselFor('sale', w1), p1 = !!(state.bPick && state.bPick.chart === 'sale');
+      var v1 = state.bSaleView || 'split';
+      h += '<div class="ftcap">월평균 실거래 · 아래 막대 = 거래량</div>';
+      h += bRangeSeg('sale', w1.rk);
+      h += bViewToggle('sale', v1);
+      h += bChipsHtml('sale', p, w1, v1);
+      if(v1 === 'index') h += bIndexNote('sale', p, w1);
+      h += bPriceChart('sale', p, w1, s1, v1);
+      h += bTrendStatHtml('sale', p, s1, p1);
+      if(p.trendCaveat) h += '<div class="bnote" style="color:var(--amber-ink)">' + esc(p.trendCaveat) + '</div>';
+    } else if(tab === 'jeonse'){
+      var w2 = bWin(p, 'jeonse');
+      var s2 = bselFor('jeonse', w2), p2 = !!(state.bPick && state.bPick.chart === 'jeonse');
+      var v2 = state.bJeonseView || 'split';
+      h += '<div class="ftcap">월평균 전세 실거래가 · 아래 막대 = 거래량</div>';
+      h += bRangeSeg('jeonse', w2.rk);
+      h += bViewToggle('jeonse', v2);
+      h += bChipsHtml('jeonse', p, w2, v2);
+      if(v2 === 'index') h += bIndexNote('jeonse', p, w2);
+      h += bPriceChart('jeonse', p, w2, s2, v2);
+      h += bTrendStatHtml('jeonse', p, s2, p2);
+    } else if(tab === 'ratio'){
+      var w3 = bWin(p, 'jrate');
+      var s3 = bselFor('jrate', w3), p3 = !!(state.bPick && state.bPick.chart === 'jrate');
+      h += '<div class="ftcap">월 전세 평균 ÷ 매매 평균 · 12월 진행 중</div>';
+      h += '<div class="blg jrlg"><span><i></i>내 단지 ' + esc(p.mine.label) + ' 실선</span><span><i class="dash"></i>상급지 ' + esc(p.sup.short) + ' 점선</span></div>';
+      h += bRangeSeg('jrate', w3.rk);
+      h += bChipsHtml('jrate', p, w3, 'overlay');
+      h += bPriceChart('jrate', p, w3, s3, 'overlay');
+      h += bTrendStatHtml('jrate', p, s3, p3);
+      h += '<div class="bnote">전세가율 = 그 달 전세 실거래 평균 ÷ 매매 실거래 평균(매매 거래가 없는 달은 직전 유효월 평균) · 상단 요약·오버레이의 부동산원·중위 호가 기준과 달라요. 표본이 1~2건인 달은 변동이 커요.</div>';
+      h += '<div class="bnote" id="benchLineNote">실선 = 연속 거래 구간 · 점선 = 거래 0건 달 연결(실제 거래 없음) · 매매가·전세가 그래프 아래 막대 = 월 거래량(0건 달은 바닥 빈칸)</div>';
+    } else if(tab === 'vol'){
+      var w4 = bWin(p, 'vol');
+      var s4 = bselFor('vol', w4), p4 = !!(state.bPick && state.bPick.chart === 'vol');
+      h += '<div class="ftcap">월별 계약 건수 · 12월은 진행 중</div>';
+      h += bRangeSeg('vol', w4.rk);
+      h += '<div class="fseg" role="tablist" aria-label="거래 유형 선택">' + FLOW_MODES.map(function(fm){
+        return '<button type="button" class="' + (fm.k === state.bVolMode ? 'on' : '') + '" role="tab" aria-selected="' + (fm.k === state.bVolMode ? 'true' : 'false') + '" data-act="bvolmode" data-mode="' + fm.k + '">' + fm.l + '</button>';
+      }).join('') + '</div>';
+      h += '<div class="fseg" style="grid-template-columns:1fr 1fr;margin-top:-4px" role="tablist" aria-label="표시 기준">' +
+        '<button type="button" class="' + (state.bVolBasis === 'count' ? 'on' : '') + '" role="tab" aria-selected="' + (state.bVolBasis === 'count' ? 'true' : 'false') + '" data-act="bvolbasis" data-basis="count">건수</button>' +
+        '<button type="button" class="' + (state.bVolBasis === 'turn' ? 'on' : '') + '" role="tab" aria-selected="' + (state.bVolBasis === 'turn' ? 'true' : 'false') + '" data-act="bvolbasis" data-basis="turn">회전율(%)</button></div>';
+      h += legend;
+      h += bVolChart(p, w4, s4, state.bVolMode, state.bVolBasis);
+      h += bVolStatHtml(p, s4, state.bVolMode, state.bVolBasis, p4);
+      h += '<div class="bstat" id="bVolSum">' + bVolSummaryHtml(p, w4, state.bVolMode, state.bVolBasis) + '</div>';
+      h += '<div class="bnote">회전율 = 거래 건수 ÷ 평형별 세대수 × 100(%) · 세대수: ' + esc(p.mine.label) + ' ' + p.mine.households + ' · ' + esc(p.sup.short) + ' ' + p.sup.households + ' · 12월은 12.27 기준 진행 중 · 계약취소 제외</div>';
+    } else {
+      // v11 · 갭 탭 (기존 독립 '갭 차트' 섹션을 그대로 통합 — 금액/비율 토글·기간·판정·주석 모두 유지)
+      h += '<div class="ftcap">갈아타기 유리 · 불리 구간</div>';
+      h += benchGapChartHtml(p);
+    }
     return h;
   }
 
@@ -3649,8 +3719,9 @@
     document.getElementById('benchSpecHint').textContent = '내 단지 vs 상급지 · 2열 비교';
     document.getElementById('benchJudge').innerHTML = benchJudgeHtml(p);
     document.getElementById('benchJudgeHint').textContent = '6대 기준 자동 판정';
-    document.getElementById('benchGapChart').innerHTML = benchGapChartHtml(p);
-    document.getElementById('benchTrend').innerHTML = benchTrendHtml(p);
+    var btEl = document.getElementById('benchTrend');
+    btEl.innerHTML = benchTrendHtml(p);
+    btEl.setAttribute('data-k', (state.bTrendTab === 'jeonse' || state.bTrendTab === 'ratio' || state.bTrendTab === 'vol' || state.bTrendTab === 'gap') ? state.bTrendTab : 'sale');
     document.getElementById('benchTrendHint').textContent = ymDisp(p.months[0]) + '~' + ymDisp(p.months[p.months.length - 1]) + ' · 차트를 탭하면 월별 상세';
     document.getElementById('benchRatio').innerHTML = benchRatioHtml(p);
     document.getElementById('benchPeak').innerHTML = benchPeakHtml(p);
@@ -4020,6 +4091,12 @@
     } else if(act === 'flowmode'){
       state.flowMode = el.getAttribute('data-mode');
       renderFlow();
+    } else if(act === 'flowtab'){
+      var ftk = el.getAttribute('data-k');
+      if(ftk === 'sale' || ftk === 'jeonse' || ftk === 'ratio' || ftk === 'vol'){
+        state.flowTab = ftk;
+        renderFlow();
+      }
     } else if(act === 'trange'){
       var trc = el.getAttribute('data-chart');
       state[TREND_KEY[trc] || 'trendRangeSale'] = el.getAttribute('data-range');
@@ -4037,6 +4114,12 @@
       setBMine(el.getAttribute('data-m'));
     } else if(act === 'bsup'){
       setBSup(Number(el.getAttribute('data-i')));
+    } else if(act === 'btrendtab'){
+      var btk = el.getAttribute('data-k');
+      if(btk === 'sale' || btk === 'jeonse' || btk === 'ratio' || btk === 'vol' || btk === 'gap'){
+        state.bTrendTab = btk;
+        renderBench();
+      }
     } else if(act === 'brange'){
       var brc = el.getAttribute('data-chart');
       state[BRANGE_KEY[brc] || 'bRangeSale'] = el.getAttribute('data-range');
