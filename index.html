@@ -314,23 +314,18 @@
   .ftabcard[data-k="jeonse"]{--kc:#0D9488; --kc-ink:#0B7C72}
   .ftabcard[data-k="ratio"]{--kc:#7C3AED; --kc-ink:#6D28D9}
   .ftabcard[data-k="vol"]{--kc:#D97706; --kc-ink:#B45309}
-  .ftabcard[data-k="gap"]{--kc:#334155; --kc-ink:#0F172A}
   .ftabcard .pseg button.on{color:var(--kc-ink)}
   .ftabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#EEF2F7;border-radius:12px;padding:3px;margin:0 0 8px}
-  .ftabs.ftabs5{grid-template-columns:repeat(5,minmax(0,1fr))}
   .ftab{min-height:36px;border-radius:9px;font-size:11.8px;font-weight:700;color:#6B7684;letter-spacing:-.02em;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 2px}
   .ftab[data-k="sale"]{--kc:#3182F6; --kc-ink:#1F63D6}
   .ftab[data-k="jeonse"]{--kc:#0D9488; --kc-ink:#0B7C72}
   .ftab[data-k="ratio"]{--kc:#7C3AED; --kc-ink:#6D28D9}
   .ftab[data-k="vol"]{--kc:#D97706; --kc-ink:#B45309}
-  .ftab[data-k="gap"]{--kc:#334155; --kc-ink:#0F172A}
   .ftab .kdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--kc);flex:none;opacity:.42}
-  .ftabs5 .ftab{min-height:40px;font-size:11.2px;gap:4px;padding:0 1px}
-  .ftabs5 .ftab .kdot{width:6px;height:6px}
   .ftab.on{background:#fff;color:var(--kc-ink);font-weight:800;box-shadow:0 1px 3px rgba(23,31,40,.10)}
   .ftab.on .kdot{opacity:1}
   .ftcap{margin:0 2px 6px;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.35}
-  @media (max-width:374px){.ftab{font-size:11px;gap:4px}.ftabs5 .ftab{font-size:10.6px;gap:3px}}
+  @media (max-width:374px){.ftab{font-size:11px;gap:4px}}
   .fhead h3{display:inline-flex;align-items:center;gap:7px}
   .fhead .kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--kc,#191F28);box-shadow:0 0 0 3px var(--kc-soft,rgba(25,31,40,.10));flex:none}
   .flistcard[data-k="listing"]{--kc:#191F28; --kc-soft:rgba(25,31,40,.10)}
@@ -532,10 +527,11 @@
   .jnext.on .jnext-l{color:var(--teal-ink)}
   .jnext-v{margin-top:2px;font-size:12.2px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.42}
   .jnext-s{margin-top:3px;font-size:9.5px;font-weight:600;color:var(--ink2);line-height:1.45}
-  /* 갭 차트 */
-  .gapseg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#EEF2F7;border-radius:11px;padding:3px;margin:0 0 6px}
-  .gapseg button{min-height:34px;border-radius:8px;font-size:11.6px;font-weight:700;color:#6B7684;letter-spacing:-.025em;white-space:nowrap}
-  .gapseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,31,40,.10);font-weight:800}
+  /* 가격 비율 · 갭 분포 (3분할 토글) */
+  .ratio3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#EEF2F7;border-radius:12px;padding:3px;margin:0 0 9px}
+  .ratio3 button{min-height:38px;border-radius:9px;font-size:11.8px;font-weight:700;color:#6B7684;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;justify-content:center;padding:0 2px}
+  .ratio3 button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,31,40,.10);font-weight:800}
+  @media (max-width:374px){.ratio3 button{font-size:11.2px}}
   .gapverdict{margin-top:8px;border-radius:12px;background:var(--sub);padding:9px 10px;font-size:10.8px;font-weight:700;color:var(--ink2);line-height:1.5;letter-spacing:-.01em}
   .gapverdict b{color:var(--ink);font-weight:800}
   .t-zone.fav{fill:#0B7C72} .t-zone.bad{fill:#B43438}
@@ -782,7 +778,7 @@
     </section>
 
     <section class="sec" id="benchRatioSec">
-      <div class="sec-head"><h2>가격 비율 · 과거 분포</h2><span class="hint">내 단지 ÷ 상급지 · 핵심</span></div>
+      <div class="sec-head"><h2>가격 비율 · 갭 분포</h2><span class="hint">내 ÷ 상급지 · 갈아타기 핵심</span></div>
       <div class="card" id="benchRatio"></div>
     </section>
 
@@ -894,7 +890,7 @@
     { l: '호가 괴리' }, { l: '인하·인상' }, { l: '전세 수급' }, { l: '전고점 회복' }
   ];
   var CX_ORDER = ['anhwa', 'misa'];
-  var state = { mode: 'report', view: -1, sel: 0, tyByCx: { anhwa: '20', misa: '30' }, infoOpen: { anhwa: false, misa: false }, moveTab: 'out', flowMode: 'all', flowTab: 'sale', trendRangeSale: 'all', trendRangeJeonse: 'all', trendRangeRatio: 'all', trendRangeVol: 'all', trendSel: null, oSel: null, rSel: null, hSel: null, bPair: 1, bMineTab: 'misa', bSupSel: { anhwa: 0, misa: 1 }, bRangeSale: 'all', bRangeJeonse: 'all', bRangeRatio: 'all', bRangeVol: 'all', bRangePriceRatio: 'all', bRangeGap: 'all', bRangeGapc: 'all', bGapMode: 'amt', bVolMode: 'all', bVolBasis: 'count', bLagBasis: '3m', bPick: null, bTrendTab: 'sale', cashVals: null, cashHouse: 1, bSaleView: 'split', bJeonseView: 'split', wRange: 'all', wPol: true, wMine: 'anhwa|23', wTl: 'all', wEv: null };
+  var state = { mode: 'report', view: -1, sel: 0, tyByCx: { anhwa: '20', misa: '30' }, infoOpen: { anhwa: false, misa: false }, moveTab: 'out', flowMode: 'all', flowTab: 'sale', trendRangeSale: 'all', trendRangeJeonse: 'all', trendRangeRatio: 'all', trendRangeVol: 'all', trendSel: null, oSel: null, rSel: null, hSel: null, bPair: 1, bMineTab: 'misa', bSupSel: { anhwa: 0, misa: 1 }, bRangeSale: 'all', bRangeJeonse: 'all', bRangeRatio: 'all', bRangeVol: 'all', bRangePriceRatio: 'all', bRangeGap: 'all', bRangeGapc: 'all', bRatioMode: 'gap_amt', bVolMode: 'all', bVolBasis: 'count', bLagBasis: '3m', bPick: null, bTrendTab: 'sale', cashVals: null, cashHouse: 1, bSaleView: 'split', bJeonseView: 'split', wRange: 'all', wPol: true, wMine: 'anhwa|23', wTl: 'all', wEv: null };
   var OV = { trades: [], listings: [] };
   var RD = { listings: [] };
   var HT = null;
@@ -2535,8 +2531,8 @@
     var other = mode === 'ratio' ? gapValTxt(p.gapStats.amount.series[idx], 'amt') : gapValTxt(p.gapStats.ratio.series[idx], 'ratio');
     return '<div class="bstat" id="bStat-gapc"><b>' + esc(yy) + '</b> · ' + esc(p.mine.label) + ' ' + far(m) + ' → ' + esc(p.sup.short) + ' ' + far(sp) + ' = 갭 <b>' + gapValTxt(arr[idx], mode) + '</b> (' + other + ') · 과거 ' + sorted.length + '개월 중 ' + gapPctBadge(pc) + ' ' + pc.toFixed(0) + '% 지점' + suffix + '</div>';
   }
-  function benchGapChartHtml(p){
-    var mode = state.bGapMode === 'ratio' ? 'ratio' : 'amt';
+  function benchGapChartHtml(p, mode){
+    mode = mode === 'ratio' ? 'ratio' : 'amt';
     var win = bWin(p, 'gapc');
     var sel = bselFor('gapc', win);
     var st = gapModeSt(p, mode);
@@ -2544,9 +2540,6 @@
     var pc = am.percentile, pl = st.percentile;
     var tone = pc <= 33.3 ? 'teal' : (pc >= 66.7 ? 'amber' : 'blue');
     var h = '';
-    h += '<div class="gapseg" role="tablist" aria-label="갭 차트 보기 방식">' +
-      '<button type="button" class="' + (mode === 'amt' ? 'on' : '') + '" role="tab" aria-selected="' + (mode === 'amt' ? 'true' : 'false') + '" data-act="bgapmode" data-m="amt">금액 갭 (억)</button>' +
-      '<button type="button" class="' + (mode === 'ratio' ? 'on' : '') + '" role="tab" aria-selected="' + (mode === 'ratio' ? 'true' : 'false') + '" data-act="bgapmode" data-m="ratio">비율 갭 (%)</button></div>';
     h += bRangeSeg('gapc', win.rk);
     h += '<div class="blg" style="margin-top:3px"><span><i style="border-top:2.4px solid ' + (mode === 'ratio' ? '#D97706' : '#334155') + '"></i>' + (mode === 'ratio' ? '비율 갭 (상급지−내집)÷상급지' : '금액 갭 (상급지−내집)') + '</span>' +
       '<span><i class="sq" style="background:rgba(13,148,136,.18);width:12px"></i>유리 ≤' + gapValTxt(st.p25, mode) + '</span>' +
@@ -3207,12 +3200,11 @@
   function benchTrendHtml(p){
     var h = '';
     var legend = '<div class="blg"><span><i></i>내 단지 ' + esc(p.mine.label) + '</span><span><i class="dash"></i>상급지 ' + esc(p.sup.short) + '</span></div>';
-    // v10 · 3안: 차트 전환 탭 (1카드 1차트) — 매매가 | 전세가 | 전세가율 | 거래량
-    var tab = state.bTrendTab || 'sale';
-    if(tab !== 'sale' && tab !== 'jeonse' && tab !== 'ratio' && tab !== 'vol' && tab !== 'gap') tab = 'sale';
-    // v11 · 갭 차트를 5번째(맨 뒤) 탭으로 통합: 매매 | 전세 | 전세가율 | 거래 | 갭
-    var TABS5 = [ { k: 'sale', l: '매매' }, { k: 'jeonse', l: '전세' }, { k: 'ratio', l: '전세가율' }, { k: 'vol', l: '거래' }, { k: 'gap', l: '갭' } ];
-    h += '<div class="ftabs ftabs5" role="tablist" aria-label="상급지 비교 차트 선택">' + TABS5.map(function(tb){
+    // v12 · 갭은 '가격 비율 · 갭 분포' 카드의 토글로 이동 — 4탭(매매가 | 전세가 | 전세가율 | 거래량)
+    var tab = state.bTrendTab === 'gap' ? 'sale' : (state.bTrendTab || 'sale');
+    if(tab !== 'sale' && tab !== 'jeonse' && tab !== 'ratio' && tab !== 'vol') tab = 'sale';
+    var TABS4 = [ { k: 'sale', l: '매매가' }, { k: 'jeonse', l: '전세가' }, { k: 'ratio', l: '전세가율' }, { k: 'vol', l: '거래량' } ];
+    h += '<div class="ftabs" role="tablist" aria-label="상급지 비교 차트 선택">' + TABS4.map(function(tb){
       var on = tb.k === tab;
       return '<button type="button" class="ftab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="btrendtab" data-k="' + tb.k + '"><span class="kdot" aria-hidden="true"></span>' + tb.l + '</button>';
     }).join('') + '</div>';
@@ -3267,10 +3259,6 @@
       h += bVolStatHtml(p, s4, state.bVolMode, state.bVolBasis, p4);
       h += '<div class="bstat" id="bVolSum">' + bVolSummaryHtml(p, w4, state.bVolMode, state.bVolBasis) + '</div>';
       h += '<div class="bnote">회전율 = 거래 건수 ÷ 평형별 세대수 × 100(%) · 세대수: ' + esc(p.mine.label) + ' ' + p.mine.households + ' · ' + esc(p.sup.short) + ' ' + p.sup.households + ' · 12월은 12.27 기준 진행 중 · 계약취소 제외</div>';
-    } else {
-      // v11 · 갭 탭 (기존 독립 '갭 차트' 섹션을 그대로 통합 — 금액/비율 토글·기간·판정·주석 모두 유지)
-      h += '<div class="ftcap">갈아타기 유리 · 불리 구간</div>';
-      h += benchGapChartHtml(p);
     }
     return h;
   }
@@ -3383,7 +3371,7 @@
     }
     return '<div class="bstat" id="bStat-ratio"><b>' + esc(yy) + '</b> · ' + esc(p.mine.label) + ' ' + far(m) + ' ÷ ' + esc(p.sup.short) + ' ' + far(s) + ' = <b>' + p.ratio[idx].toFixed(1) + '%</b>' + suffix + '</div>';
   }
-  function benchRatioHtml(p){
+  function benchRatioDistHtml(p){
     var win = bWin(p, 'ratio');
     var rs = p.ratioStats;
     var sel = bselFor('ratio', win);
@@ -3395,13 +3383,30 @@
     var h = '';
     h += '<div class="bcheck-top"><span class="bverdict b-' + tone + '">과거 ' + tier + ' ' + pc.toFixed(0) + '% 구간 · ' + phrase + '</span></div>';
     h += '<div class="bcheck-sum">현재 실거래 비율 <b>' + rs.latest.toFixed(1) + '%</b> (' + ymDisp(rs.latestYm) + ') · 공통 ' + rs.n + '개월 중 ' + rank + '번째로 낮음 · 역사 중앙 <b>' + rs.median.toFixed(1) + '%</b> (최소 ' + rs.min.toFixed(1) + ' ~ 최대 ' + rs.max.toFixed(1) + '%)</div>';
-    h += '<div class="bcheck-sum">호가 기준 비율 <b>' + rs.askingRatio.toFixed(1) + '%</b> (' + far(p.mine.median) + ' ÷ ' + far(p.sup.median) + ') · 과거 분포 ' + rs.askingPercentile.toFixed(0) + '% 지점 · 갭 ' + far(rs.askingGap) + '</div>';
+    h += '<div class="bcheck-sum">호가 기준 비율 <b>' + rs.askingRatio.toFixed(1) + '%</b> (' + far(p.mine.median) + ' ÷ ' + far(p.sup.median) + ') · 비율 갭 <b>' + (100 - rs.askingRatio).toFixed(1) + '%</b> (100−비율) · 과거 분포 ' + rs.askingPercentile.toFixed(0) + '% 지점 · 금액 갭 ' + far(rs.askingGap) + '</div>';
     h += bRangeSeg('ratio', win.rk);
     h += '<div class="blg" style="margin-top:8px"><span><i style="width:14px;border-top:2.2px solid #D97706"></i>가격 비율(내 ÷ 상급지)</span><span><i class="sq" style="background:rgba(49,130,246,.18);width:12px"></i>25~75% 구간</span><span><i style="width:14px;border-top:1.6px dashed #64748B"></i>중앙</span></div>';
     h += bRatioChart(p, win, sel);
     h += bRatioStatHtml(p, sel, !!(state.bPick && state.bPick.chart === 'ratio'));
     h += '<div class="bnote">비율 = 내 단지 월평균 매매 실거래가 ÷ 상급지 월평균 매매 실거래가 × 100 · 두 단지 모두 거래가 있는 달만 표시(보간 없음) · 최소·25%·중앙·75%·최대 구간은 공통 구간 ' + rs.n + '개월 실거래 분포 기준 · 백분위 = 과거 값 중 현재 이하인 비율 · 비율이 낮을수록 내 단지가 상대적으로 싸서 갈아타기에 불리, 높을수록 유리해요.</div>';
     h += '<div class="bnote">실선 = 연속 거래 구간 · 점선 = 거래 0건 달 연결(실제 거래 없음)</div>';
+    return h;
+  }
+  // v12 · 가격 비율 · 갭 분포 = 3분할 토글 (금액 갭 | 비율 갭 | 가격 비율)
+  function bRatioModeKey(){
+    var m = state.bRatioMode;
+    return (m === 'gap_ratio' || m === 'ratio') ? m : 'gap_amt';
+  }
+  function benchRatioHtml(p){
+    var rm = bRatioModeKey();
+    var h = '';
+    h += '<div class="ratio3" role="tablist" aria-label="가격 비율 · 갭 분포 보기">' +
+      '<button type="button" class="' + (rm === 'gap_amt' ? 'on' : '') + '" role="tab" aria-selected="' + (rm === 'gap_amt' ? 'true' : 'false') + '" data-act="bratiomode" data-m="gap_amt">금액 갭 (억)</button>' +
+      '<button type="button" class="' + (rm === 'gap_ratio' ? 'on' : '') + '" role="tab" aria-selected="' + (rm === 'gap_ratio' ? 'true' : 'false') + '" data-act="bratiomode" data-m="gap_ratio">비율 갭 (%)</button>' +
+      '<button type="button" class="' + (rm === 'ratio' ? 'on' : '') + '" role="tab" aria-selected="' + (rm === 'ratio' ? 'true' : 'false') + '" data-act="bratiomode" data-m="ratio">가격 비율 (%)</button>' +
+    '</div>';
+    if(rm === 'ratio') h += benchRatioDistHtml(p);
+    else h += benchGapChartHtml(p, rm === 'gap_ratio' ? 'ratio' : 'amt');
     return h;
   }
 
@@ -3721,7 +3726,7 @@
     document.getElementById('benchJudgeHint').textContent = '6대 기준 자동 판정';
     var btEl = document.getElementById('benchTrend');
     btEl.innerHTML = benchTrendHtml(p);
-    btEl.setAttribute('data-k', (state.bTrendTab === 'jeonse' || state.bTrendTab === 'ratio' || state.bTrendTab === 'vol' || state.bTrendTab === 'gap') ? state.bTrendTab : 'sale');
+    btEl.setAttribute('data-k', (state.bTrendTab === 'jeonse' || state.bTrendTab === 'ratio' || state.bTrendTab === 'vol') ? state.bTrendTab : 'sale');
     document.getElementById('benchTrendHint').textContent = ymDisp(p.months[0]) + '~' + ymDisp(p.months[p.months.length - 1]) + ' · 차트를 탭하면 월별 상세';
     document.getElementById('benchRatio').innerHTML = benchRatioHtml(p);
     document.getElementById('benchPeak').innerHTML = benchPeakHtml(p);
@@ -4116,7 +4121,7 @@
       setBSup(Number(el.getAttribute('data-i')));
     } else if(act === 'btrendtab'){
       var btk = el.getAttribute('data-k');
-      if(btk === 'sale' || btk === 'jeonse' || btk === 'ratio' || btk === 'vol' || btk === 'gap'){
+      if(btk === 'sale' || btk === 'jeonse' || btk === 'ratio' || btk === 'vol'){
         state.bTrendTab = btk;
         renderBench();
       }
@@ -4150,10 +4155,14 @@
         state.bPick = bk;
         renderBench();
       }
-    } else if(act === 'bgapmode'){
-      state.bGapMode = el.getAttribute('data-m') === 'ratio' ? 'ratio' : 'amt';
-      state.bPick = null;
-      renderBench();
+    } else if(act === 'bratiomode'){
+      var brm = el.getAttribute('data-m');
+      if(brm !== 'ratio' && brm !== 'gap_ratio' && brm !== 'gap_amt') brm = 'gap_amt';
+      if(state.bRatioMode !== brm){
+        state.bRatioMode = brm;
+        state.bPick = null;
+        renderBench();
+      }
     } else if(act === 'wrange'){
       state.wRange = el.getAttribute('data-range');
       renderWaveChart();
